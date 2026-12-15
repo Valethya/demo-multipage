@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+const projects = [
+ {title:'Casa Umbral',category:'Residencial',number:'01',href:'/proyectos/casa-umbral'},
+ {title:'Pabellón Norte',category:'Cultural',number:'02',href:'/proyectos#pabellon-norte'},
+ {title:'Edificio Eje',category:'Corporativo',number:'03',href:'/proyectos#edificio-eje'},
+ {title:'Patio Interior',category:'Residencial',number:'04',href:'/proyectos#patio-interior'},
+];
+---
+<BaseLayout title="Proyectos">
+  <section class="container section">
+    <h1 class="page-title">Proyectos</h1>
+    <div class="projects-grid">{projects.map(project => <ProjectCard {...project} />)}</div>
+    <p class="demo-note">Proyectos de demostración. Fotografías y fichas definitivas pendientes.</p>
+  </section>
+</BaseLayout>
+<style>
+h1 { margin-bottom:28px; }
+.projects-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,5vw,64px) 20px; }
+.demo-note { margin-top:52px; color:var(--color-muted); font-size:.7rem; }
+@media(max-width:600px) { .projects-grid { grid-template-columns:1fr; gap:34px; } }
+</style>

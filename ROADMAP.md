@@ -1,0 +1,46 @@
+# Intersticio — Roadmap
+
+## Objetivo
+Construir una demo multipágina de estudio de arquitectura en Astro, fiel a los diseños de Figma, con estética editorial monocromática, animaciones sobrias y rendimiento alto. Esta es la **versión esencial**; no incorporar complejidad de las versiones intermedia y avanzada antes de cerrar el MVP.
+
+## F1 — Fundación
+- [x] Revisar el repositorio, Astro 5 y configuración de Cloudflare.
+- [x] Crear rama de trabajo sin alterar master.
+- [x] Documentar decisiones, arquitectura, diseño y tareas.
+- [x] Crear layout base, tokens CSS, navegación, footer y estructura inicial de páginas.
+- [ ] Verificar en entorno local: npm install, npm run build y astro check.
+- [ ] Confirmar tipografías, fotografías originales y dimensiones exactas de Figma.
+
+**Criterios:** rutas accesibles, estructura semántica, metadatos por página, responsive básico y sin dependencias visuales innecesarias.
+
+## F2 — Fidelidad visual
+- [ ] Reproducir hero y estudio con fotografías definitivas.
+- [ ] Ajustar retículas, pesos tipográficos y espaciados desde Figma.
+- [ ] Incorporar imágenes optimizadas, textos y créditos reales/ficticios claramente diferenciados.
+- [ ] Aceptación visual en escritorio y móvil.
+
+## F3 — Proyectos
+- [ ] Crear Content Collection tipada para proyectos.
+- [ ] Listado y detalle generados desde colección, sin páginas duplicadas.
+- [ ] Galería, metadatos y navegación anterior/siguiente.
+- [ ] Verificar todas las rutas y estados sin recursos.
+
+## F4 — Contacto
+- [ ] Completar validación de formulario y estados accesibles.
+- [ ] Mantener envío como demostración explícita hasta contar con backend seguro.
+- [ ] Nunca simular envíos reales ni almacenar datos personales en la demo.
+
+## F5 — Movimiento y accesibilidad
+- [ ] Reveal con Intersection Observer, de forma progresiva.
+- [ ] Microinteracciones discretas; prefers-reduced-motion.
+- [ ] Evaluar View Transitions nativas sin alterar navegación.
+- [ ] Auditoría de teclado, contraste, navegación y responsive.
+
+## F6 — QA y despliegue
+- [ ] npm run build, revisión estática y QA visual.
+- [ ] Lighthouse y validación accesibilidad.
+- [ ] Confirmar ruta de publicación sin ocupar accidentalmente demo.atmosferastudio.cl.
+- [ ] Publicar únicamente tras autorización de destino.
+
+## Regla de avance
+Cada fase debe incluir evidencia de verificación y actualizar NEXT_TASK.md. No hacer merge automático.

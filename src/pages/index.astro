@@ -1,5 +1,25 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Atmósfera — Demo</title></head><body><main><span>✦</span><h1>Una nueva experiencia está en construcción.</h1><p>Atmósfera Studio · Entorno de demostración</p></main></body></html>
-<style>body{margin:0;background:#101116;color:#fff;font-family:system-ui,sans-serif}main{min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:2rem;box-sizing:border-box}span{color:#0055ff;font-size:4rem}h1{font-size:clamp(2rem,5vw,4rem);max-width:18ch}p{color:#b8bac5}</style>
+<BaseLayout title="Inicio">
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-frame image-placeholder" aria-hidden="true">
+      <span class="frame-label">Fotografía arquitectónica · Pendiente de incorporar</span>
+    </div>
+    <div class="hero-copy">
+      <h1 id="hero-title">INTERSTICIO</h1>
+      <p>ESTUDIO DE ARQUITECTURA</p>
+    </div>
+    <div class="hero-caption"><span>Habitamos el espacio.<br/>Construimos la forma.</span></div>
+  </section>
+</BaseLayout>
+<style>
+.hero { position:relative; min-height: min(780px, 75svh); display:grid; align-content:center; padding-block: 24px 86px; }
+.hero-frame { position:absolute; inset:32px 0 52px; overflow:hidden; border-radius: 48% 48% 9% 9% / 30% 30% 10% 10%; filter:grayscale(1); }
+.frame-label { align-self:end; margin-bottom:2rem; font-size:.6rem; }
+.hero-copy { position:relative; text-align:center; background:rgba(255,255,255,.94); padding: 32px 8px; }
+h1 { font-size:clamp(2.2rem, 7vw, 6.2rem); line-height:1; letter-spacing:.14em; margin:0; }
+.hero-copy p { margin:12px 0 0; font-size:.57rem; letter-spacing:.2em; }
+.hero-caption { position:relative; align-self:end; justify-self:center; background:#fff; padding:14px 18px; font-size:.72rem; }
+@media(max-width:600px){ .hero { min-height: 76svh; } .hero-frame { inset:15px 0 42px; } h1 { font-size:clamp(1.8rem,8vw,3.2rem); letter-spacing:.08em; } }
+</style>

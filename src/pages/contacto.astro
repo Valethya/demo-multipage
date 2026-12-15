@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Contacto">
+  <section class="container section">
+    <h1 class="page-title">Contacto</h1>
+    <form id="contact-form" aria-describedby="demo-notice">
+      <label>Nombre<input name="nombre" type="text" autocomplete="name" required /></label>
+      <label>Correo<input name="correo" type="email" autocomplete="email" required /></label>
+      <label>Tipo de proyecto<select name="tipo" required><option value="">Seleccionar</option><option>Residencial</option><option>Comercial</option><option>Otro</option></select></label>
+      <label>Cuéntanos tu idea<textarea name="mensaje" rows="4" required></textarea></label>
+      <button type="submit">Enviar</button>
+      <p id="demo-notice" class="note">Formulario de demostración: no envía ni almacena información.</p>
+      <p id="form-feedback" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</BaseLayout>
+<script>
+  const form=document.querySelector<HTMLFormElement>('#contact-form');
+  const feedback=document.querySelector<HTMLElement>('#form-feedback');
+  form?.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(form.reportValidity() && feedback){feedback.textContent='Demostración: el formulario es válido, pero no se ha enviado ningún mensaje.';}
+  });
+</script>
+<style>
+h1 { margin-bottom: clamp(50px,10vw,130px); }
+form { width:min(100%,480px); margin-inline:auto; }
+label { display:block; margin-bottom:23px; text-transform:uppercase; font-size:.64rem; letter-spacing:.08em; }
+input,select,textarea { display:block; width:100%; margin-top:8px; border:0; border-bottom:1px solid #888; border-radius:0; background:transparent; padding:10px 0; color:#111; resize:vertical; }
+button { border:0; background:#111; color:#fff; width:100%; padding:14px; text-transform:uppercase; letter-spacing:.1em; font-size:.7rem; }
+button:hover { background:#444; }
+.note,#form-feedback { font-size:.7rem; color:var(--color-muted); line-height:1.4; text-transform:none; letter-spacing:normal; }
+</style>

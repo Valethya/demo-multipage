@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Estudio">
+  <section class="container section">
+    <h1 class="page-title">Estudio</h1>
+    <div class="studio-photo image-placeholder" role="img" aria-label="Fotografía del estudio pendiente de incorporar">Imagen del estudio pendiente</div>
+    <div class="studio-intro">
+      <h2>El espacio no es lo que queda.<br/>Es lo que construimos.</h2>
+      <p>Entendemos la arquitectura como una relación entre materia, luz y contexto. Cada proyecto es una oportunidad para observar y explorar nuevas formas de habitar.</p>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+h1 { margin-bottom: 26px; }
+.studio-photo { aspect-ratio: 16/7; }
+.studio-intro { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,7vw,100px); margin-top:28px; align-items:start; }
+h2 { font-size:clamp(1rem,2vw,1.55rem); font-weight:500; line-height:1.45; }
+p { max-width:38ch; font-size:.82rem; }
+@media(max-width:650px) { .studio-photo { aspect-ratio:4/3; } .studio-intro { grid-template-columns:1fr; gap:14px; } }
+</style>

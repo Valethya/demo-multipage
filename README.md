@@ -27,3 +27,24 @@ El formulario usa el método HTML dialog sin diálogo asociado, controles sin no
 - Chromium con Playwright y Wrangler local 4.173.1. Acceso directo y recarga correctos en Inicio, Estudio, Proyectos, Casa Umbral y Contacto a 320, 390, 768 y 1440 px, con y sin JavaScript. Sin desbordamiento horizontal. Se verificaron canonical, destinos de enlaces, un h1 dentro de main por página, salto de teclado al contenido, navegación por clic y desplazamiento con movimiento reducido.
 - Contacto con datos de prueba válidos, Enter y clic en ambos modos. Cero solicitudes, URL intacta, sin cookies ni entradas en localStorage o sessionStorage.
 - Wrangler local devolvió 307 hacia la barra final en `/intersticio` y `/intersticio/estudio`. Devolvió 404 en `/`, `/otra/`, `/intersticio-extra/` y `/intersticio/no/`. Esto verifica el contenido del Worker aislado. La selección de Worker en el dominio real sigue sin probarse.
+
+## Inicio · revisión parcial
+
+[Escritorio 1280 × 1200](docs/inicio/escritorio.png) · [Móvil 402 × 874](docs/inicio/movil.png). Capturas de la implementación sin fotografía, fuera del directorio de publicación. Para la preview interactiva usar Wrangler local y abrir `http://localhost:8787/intersticio/`.
+
+La fotografía de [Unsplash](https://images.unsplash.com/photo-1527576539890-dfa815648363?q=80&w=1065&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D) quedó bloqueada por la red. Figma MCP entregó las propiedades de los rellenos, pero agotó la cuota durante la lectura del JPEG. El sitio solo busca el archivo local. Para recuperar la foto a resolución original desde una red con acceso y sin sobrescribir otro archivo, ejecutar desde la raíz
+
+```sh
+mkdir -p src/assets
+curl --fail --location --remove-on-error --no-clobber 'https://images.unsplash.com/photo-1527576539890-dfa815648363' -o src/assets/inicio.jpg
+npm run build
+```
+
+Verificar el formato, orientación y encuadres antes de confirmar el archivo. Astro genera variantes locales al encontrar el JPEG. No se ha validado esa generación aún.
+
+### Pruebas de Inicio
+
+- `npm ci`, `npm run check` (11 archivos sin diagnósticos) y `npm run build` (5 páginas). Sin fotografía.
+- Chromium y Playwright a 320, 390, 402, 600, 701, 768, 1024, 1280 y 1440 px. Sin desplazamiento horizontal. Navegación a Estudio y apertura y cierre con Escape del menú móvil sin JS.
+- Wrangler local con y sin JS a 320, 390, 768 y 1440 px. Acceso directo y recarga en las cinco rutas, canonical, salto de teclado y navegación. Contacto sin peticiones ni almacenamiento web.
+- Comparación visual parcial con Figma en 1280 × 1200 y 402 × 874. Se revisaron la composición y los textos. Quedan diferencias menores en el renderizado de los caracteres y falta comprobar el contraste sobre la foto.

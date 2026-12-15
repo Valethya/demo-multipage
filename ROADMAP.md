@@ -15,6 +15,8 @@ Construir una demo multipágina de estudio de arquitectura en Astro, fiel a los 
 **Criterios:** rutas accesibles, estructura semántica, metadatos por página, responsive básico y sin dependencias visuales innecesarias.
 
 ## F2 — Fidelidad visual
+- [x] Inicio · extraer medidas de ambos frames, integrar Manrope local y comprobar la navegación.
+- [ ] Inicio · incorporar JPEG original, validar recortes y renovar capturas antes de aprobar.
 - [ ] Reproducir hero y estudio con fotografías definitivas.
 - [ ] Ajustar retículas, pesos tipográficos y espaciados desde Figma.
 - [ ] Incorporar imágenes optimizadas, textos y créditos reales/ficticios claramente diferenciados.

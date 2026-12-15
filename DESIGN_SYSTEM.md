@@ -28,3 +28,17 @@ Usar system-ui como reemplazo **temporal** hasta contar con archivos licenciados
 
 ## Referencia
 Captura de Figma proporcionada en la conversación (15-12-2026): Inicio, Estudio, Proyectos, Casa Umbral y Contacto, en escritorio y móvil. Aún faltan medidas precisas y recursos originales.
+
+## Inicio · Figma MCP
+
+[Escritorio 1:3](https://www.figma.com/design/2rAKHmWrNkAikhq9Yb1qS9/Untitled?node-id=1-3) y [móvil 8:6](https://www.figma.com/design/2rAKHmWrNkAikhq9Yb1qS9/Untitled?node-id=8-6). Manrope SemiBold 600, WOFF2 latino de Fontsource 5.3.2 con licencia OFL en src/fonts. Solo se aplica a Inicio.
+
+| Medida en px | 1280 × 1200 | 402 × 874 |
+| --- | --- | --- |
+| Título y tracking | 96 / 19,2 | 45 / 9 |
+| Posición superior del título | 344 | 376 |
+| Posición superior del subtítulo | 483 | 457 |
+| Lema (x, y) | 695, 649 | 205, 566 |
+| Foto prevista | ancho completo, alineación inferior | altura completa, centrada |
+
+Se conserva la proporción de cada frame. El cambio a menú móvil en 700 px y el desplegable nativo sin animación son decisiones de implementación. El frame solo define el estado cerrado.

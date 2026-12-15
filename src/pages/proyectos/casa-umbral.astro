@@ -1,9 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+const projectsUrl = import.meta.env.BASE_URL + 'proyectos/';
 ---
-<BaseLayout title="Casa Umbral">
+<BaseLayout title="Casa Umbral" description="Casa Umbral, proyecto residencial de demostración de Intersticio.">
   <article class="container section">
-    <a class="back" href="/proyectos">← Volver a proyectos</a>
+    <a class="back" href={projectsUrl}>← Volver a proyectos</a>
     <h1 class="page-title">Casa Umbral</h1>
     <div class="lead-image image-placeholder" role="img" aria-label="Fotografía principal del proyecto pendiente">Imagen principal pendiente</div>
     <div class="project-description">
@@ -11,7 +12,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div><h2>Entre la materia y la luz.</h2><p>Una exploración de los límites entre el interior y el exterior, donde la materialidad y la luz natural definen la experiencia del espacio.</p></div>
     </div>
     <div class="gallery"><div class="image-placeholder" role="img" aria-label="Imagen interior pendiente">Imagen pendiente</div><div class="image-placeholder" role="img" aria-label="Imagen de detalle pendiente">Imagen pendiente</div></div>
-    <nav class="project-nav" aria-label="Navegación entre proyectos"><a href="/proyectos">← Proyectos</a><a href="/proyectos">Ver todos los proyectos →</a></nav>
+    <nav class="project-nav" aria-label="Más proyectos"><a href={projectsUrl}>Ver todos los proyectos →</a></nav>
   </article>
 </BaseLayout>
 <style>

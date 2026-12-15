@@ -1,11 +1,12 @@
 ---
-const links = [{href:'/estudio',label:'Estudio'},{href:'/proyectos',label:'Proyectos'},{href:'/contacto',label:'Contacto'}];
+const base = import.meta.env.BASE_URL;
+const links = [{href:base + 'estudio/',label:'Estudio'},{href:base + 'proyectos/',label:'Proyectos'},{href:base + 'contacto/',label:'Contacto'}];
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="/" aria-label="Intersticio — Inicio">INTERSTICIO</a>
+    <a class="logo" href={base} aria-current={Astro.url.pathname === base ? "page" : undefined} aria-label="Intersticio — Inicio">INTERSTICIO</a>
     <nav aria-label="Navegación principal">
-      <ul>{links.map(link => <li><a href={link.href} aria-current={Astro.url.pathname.replace(/\/$/,'') === link.href ? 'page' : undefined}>{link.label}</a></li>)}</ul>
+      <ul>{links.map(link => <li><a href={link.href} aria-current={Astro.url.pathname === link.href ? 'page' : undefined}>{link.label}</a></li>)}</ul>
     </nav>
   </div>
 </header>
@@ -13,8 +14,8 @@ const links = [{href:'/estudio',label:'Estudio'},{href:'/proyectos',label:'Proye
 .site-header { position: relative; z-index: 2; }
 .header-inner { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
 .logo { font-weight: 700; font-size: .86rem; letter-spacing: .2em; }
-nav ul { display: flex; gap: clamp(14px,3vw,44px); list-style: none; margin: 0; padding: 0; }
-nav a { text-transform: uppercase; font-size: .64rem; letter-spacing: .08em; }
+nav ul { display: flex; flex-wrap: wrap; gap: clamp(14px,3vw,44px); list-style: none; margin: 0; padding: 0; }
+nav a { display:inline-block; padding-block:6px; text-transform: uppercase; font-size: .64rem; letter-spacing: .08em; }
 nav a:hover,nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 5px; }
 @media(max-width:600px) { .header-inner { min-height: 66px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 10px; } .logo { font-size: .76rem; } nav ul { gap: 20px; } nav a { font-size: .58rem; } }
 </style>

@@ -7,8 +7,9 @@
 - No agregar React, Tailwind, GSAP, CMS o backend sin justificación y autorización.
 - Mantener arquitectura por componentes; proyectos mediante Content Collections en F3.
 - Texto, fotografías y tipografías definitivos están pendientes; marcar placeholders como tal y evitar recursos externos sin licencia.
-- El dominio del repositorio actualmente apunta a `demo.atmosferastudio.cl`. No desplegar sobre su raíz hasta decidir subruta o subdominio.
-- Formularios: no fingir un envío real; no almacenar datos personales hasta tener backend y política apropiados.
+- Publicar únicamente bajo `https://demo.atmosferastudio.cl/intersticio/` con Worker independiente. No modificar el índice, otros Workers ni desplegar sin autorización.
+- Usar `import.meta.env.BASE_URL` y barra final en páginas. Mantener `dist/intersticio/` dentro de la raíz de assets de Wrangler.
+- Formularios: no fingir un envío real; no transmitir ni guardar datos con o sin JavaScript.
 - Animaciones pequeñas y siempre compatibles con `prefers-reduced-motion`.
-- Antes de entregar: ejecutar y documentar `npm run build`, comprobar rutas y responsive, revisar `NEXT_TASK.md`.
+- Antes de entregar: ejecutar y documentar `npm ci`, `npm run check`, `npm run build`, comprobar rutas y responsive, revisar `NEXT_TASK.md`.
 - No declarar pruebas aprobadas sin ejecución o reporte verificable.

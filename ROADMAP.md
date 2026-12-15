@@ -8,7 +8,8 @@ Construir una demo multipágina de estudio de arquitectura en Astro, fiel a los 
 - [x] Crear rama de trabajo sin alterar master.
 - [x] Documentar decisiones, arquitectura, diseño y tareas.
 - [x] Crear layout base, tokens CSS, navegación, footer y estructura inicial de páginas.
-- [ ] Verificar en entorno local: npm install, npm run build y astro check.
+- [x] Validar instalación reproducible, build y astro check. Resultados en README.md.
+- [x] Verificar cinco rutas, metadatos, responsive, teclado y contacto sin transmisión en Wrangler local.
 - [ ] Confirmar tipografías, fotografías originales y dimensiones exactas de Figma.
 
 **Criterios:** rutas accesibles, estructura semántica, metadatos por página, responsive básico y sin dependencias visuales innecesarias.
@@ -39,7 +40,8 @@ Construir una demo multipágina de estudio de arquitectura en Astro, fiel a los 
 ## F6 — QA y despliegue
 - [ ] npm run build, revisión estática y QA visual.
 - [ ] Lighthouse y validación accesibilidad.
-- [ ] Confirmar ruta de publicación sin ocupar accidentalmente demo.atmosferastudio.cl.
+- [x] Definir la subruta exclusiva `/intersticio/`.
+- [ ] Confirmar en Cloudflare el enrutamiento y la redirección exacta según README.md.
 - [ ] Publicar únicamente tras autorización de destino.
 
 ## Regla de avance

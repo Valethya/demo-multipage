@@ -1,13 +1,9 @@
-# Próxima tarea — F1 QA y F2 fidelidad
+# Intersticio — Cierre de F1
 
-Estado: F1 implementada estructuralmente en rama `feat/intersticio-foundation`. Requiere validación de instalación/build y revisión visual.
+Los criterios técnicos locales se verificaron en la rama `feat/intersticio-foundation` del PR #1. Consultar README.md para reproducir el entorno y revisar resultados.
 
-1. Ejecutar `npm install`, `npm run build` y, cuando esté disponible, `npx astro check`; corregir fallos.
-2. Revisar manualmente `/`, `/estudio`, `/proyectos`, `/proyectos/casa-umbral` y `/contacto`, incluyendo navegación móvil.
-3. Reemplazar recuadros fotográficos provisionales por las fotografías que entregue la diseñadora, con tamaños y recortes fieles a Figma.
-4. Confirmar familia tipográfica y pesos originales.
-5. Ajustar detalles de Figma de desktop y mobile; aportar capturas comparativas.
-6. Definir publicación segura: `demo.atmosferastudio.cl` ya funciona como índice de otras demos; proponer subruta o subdominio sin sustituir su raíz.
-7. Antes de cualquier merge, abrir PR y registrar verificación real.
+Queda abierta la confirmación de F1 sobre Figma. Solicitar el archivo o enlace con acceso a las vistas de escritorio y móvil, las dimensiones de los marcos, familias y pesos tipográficos con licencia y las fotografías originales con sus créditos. Registrar la comparación antes de cerrar la fase. Mantener los marcadores provisionales hasta entonces.
 
-No crear contenido ficticio afirmando que son proyectos construidos reales.
+En F2 ajustar la composición con los recursos confirmados. En F3 crear las fichas de Pabellón Norte, Edificio Eje y Patio Interior antes de habilitar sus enlaces. Solo Casa Umbral tiene destino válido hoy.
+
+La publicación requiere autorización aparte. Revisar las condiciones de Cloudflare del README antes de publicar. Mantener el PR en borrador y sin merge.

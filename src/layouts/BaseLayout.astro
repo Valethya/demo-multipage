@@ -20,7 +20,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <Header />
-    <main id="contenido"><slot /></main>
+    <main id="contenido" tabindex="-1"><slot /></main>
     <Footer />
   </body>
 </html>

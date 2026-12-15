@@ -1,7 +1,14 @@
 {
-  "name": "demo-multipage",
+  "name": "intersticio",
   "compatibility_date": "2026-12-08",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "demo.atmosferastudio.cl/intersticio/*", "zone_name": "atmosferastudio.cl" }
+  ],
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "none"
   }
 }

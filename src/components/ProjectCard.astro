@@ -1,18 +1,19 @@
 ---
-interface Props { title: string; category: string; number: string; href: string; }
+interface Props { title: string; category: string; number: string; href?: string; }
 const { title, category, number, href } = Astro.props;
+const Card = href ? 'a' : 'div';
 ---
-<a class="project-card" href={href}>
+<Card class="project-card" href={href}>
   <div class="project-image image-placeholder" aria-hidden="true">Imagen de proyecto pendiente</div>
   <div class="card-meta">
     <strong>{title}</strong>
     <span>{number} / {category}</span>
   </div>
-</a>
+</Card>
 <style>
 .project-card { display: block; min-width: 0; }
 .project-image { aspect-ratio: 4 / 4.2; overflow: hidden; transition: filter 250ms ease; }
-.project-card:hover .project-image { filter: contrast(1.12); }
+a.project-card:hover .project-image { filter: contrast(1.12); }
 .card-meta { display:flex; flex-direction:column; gap:.25rem; padding-top:.85rem; font-size:.7rem; }
 .card-meta strong { font-weight:600; }
 .card-meta span { color:var(--color-muted); font-size:.62rem; }

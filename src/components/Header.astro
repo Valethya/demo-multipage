@@ -11,7 +11,7 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
   return { label, href };
 });
 ---
-<header class:list={{ detail: Astro.url.pathname !== base }}>
+<header class:list={{ detail: Astro.url.pathname !== base }} style={`--photo: url("${background.src}")`}>
   <nav aria-label="Navegación principal">
     <button type="button" class="trigger" commandfor="mobile-menu" command="show-modal"
       aria-haspopup="dialog" aria-controls="mobile-menu">MENU</button>
@@ -20,7 +20,7 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
       {links.map(({ href, label }) =>
         label === 'Proyectos' ? (
           <details class="project-dropdown">
-            <summary>Proyectos <span aria-hidden="true">⌄</span></summary>
+            <summary>Proyectos</summary>
             <div class="project-links">
               <a href={href}>Ver todos</a>
               {projects.map(({id,data}) => <a href={projectUrl(id)}>{data.title}</a>)}
@@ -42,7 +42,7 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
         {links.map(({ href, label }) =>
           label === 'Proyectos' ? (
           <details class="project-dropdown">
-            <summary>Proyectos <span aria-hidden="true">⌄</span></summary>
+            <summary>Proyectos</summary>
             <div class="project-links">
               <a href={href}>Ver todos</a>
               {projects.map(({id,data}) => <a href={projectUrl(id)}>{data.title}</a>)}
@@ -215,8 +215,9 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
   .project-dropdown summary span { display:inline-block; }
   .project-dropdown[open] summary span { transform:rotate(180deg); }
   .project-links { display:grid; gap:12px; }
-  #menu .project-links { position:absolute; top:100%; left:50%; transform:translateX(-50%); background:white; color:black; padding:18px 24px; min-width:210px; width:max-content; max-width:90vw; text-align:left; font-size:13px; }
+  #menu .project-links { position:absolute; top:100%; left:50%; transform:translateX(-50%); background:rgba(255,255,255,.76); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); isolation:isolate; overflow:hidden; color:black; padding:18px 24px; min-width:210px; width:max-content; max-width:90vw; text-align:left; font-size:13px; }
   .panel .project-links { position:static; padding:12px 0 0; gap:4px; font-size:clamp(13px,3.6vw,18px); text-transform:none; }
   .panel .project-links a { min-height:32px; }
   .panel nav { align-content:center; }
+  #menu .project-links::before { content:''; position:absolute; inset:-8px; z-index:-1; background:center / cover no-repeat var(--photo); filter:blur(8px) brightness(.9); opacity:.25; }
 </style>

@@ -35,6 +35,18 @@ with sync_playwright() as pw:
                 assert p.evaluate(
                     "document.documentElement.scrollWidth<=innerWidth && document.styleSheets.length>0 && getComputedStyle(document.documentElement).scrollBehavior=='auto'"
                 ), (path, w)
+                images = p.locator("main img")
+                assert images.count() == [1, 1, 4, 3, 0][paths.index(path)]
+                for image in images.all():
+                    assert image.get_attribute("alt") or path == base
+                    assert image.get_attribute("srcset") and image.get_attribute("sizes")
+                    if w in (402, 1280):
+                        image.scroll_into_view_if_needed()
+                        image.evaluate("img => img.decode()")
+                        src = image.evaluate("img => img.currentSrc")
+                        assert src.startswith(root + base + "_astro/") and src.endswith(".webp")
+                if w in (402, 1280):
+                    p.evaluate("window.scrollTo(0, 0)")
                 for a in p.locator("a").all():
                     assert a.get_attribute("href") in paths + [
                         "#contenido",
@@ -42,17 +54,17 @@ with sync_playwright() as pw:
                         paths[2] + "#pabellon-norte",
                     ]
                 if w <= 700:
-                    p.locator("header button").click()
-                    assert p.locator("#menu").is_visible()
+                    p.locator("header .trigger").click()
+                    assert p.locator("#mobile-menu").is_visible()
                     p.keyboard.press("Escape")
-                    assert not p.locator("#menu").is_visible()
+                    assert not p.locator("#mobile-menu").is_visible()
                 if w == 390:
                     p.reload()
                     p.keyboard.press("Tab")
                     p.keyboard.press("Enter")
                     assert p.evaluate("document.activeElement.id") == "contenido"
             print("ok", js, w, flush=True)
-        p.locator("header nav").hover()
+        p.locator("header > nav").hover()
         p.locator(".home").click(timeout=2500)
         assert p.url == root + base
         for sel, i in [
@@ -64,6 +76,7 @@ with sync_playwright() as pw:
         ]:
             p.locator(sel).first.click()
             p.wait_for_url(root + paths[i], timeout=2500)
+        p.evaluate("document.fonts.ready")
         req = []
         p.on("request", lambda r: req.append(r.url))
         p.locator("input").first.fill("Prueba")
@@ -88,7 +101,7 @@ with sync_playwright() as pw:
             p.locator(f'a[href$="#{slug}"]').click()
             assert p.locator(":target").get_attribute("id") == slug
         p.set_viewport_size(dict(width=402, height=874))
-        p.locator("header button").click()
-        p.locator("#menu a").first.click()
+        p.locator("header .trigger").click()
+        p.locator("#mobile-menu a").first.click()
         assert p.url == root + base
         c.close()

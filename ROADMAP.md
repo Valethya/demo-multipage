@@ -19,10 +19,11 @@ Construir una demo multipágina de estudio de arquitectura en Astro, fiel a los 
 - [x] Revisar las capturas de escritorio y móvil y validar nueve anchos. Evidencia en README.md.
 - [x] Compartir navegación y comprobar formulario local con y sin JavaScript.
 - [x] Inicio · extraer medidas de ambos frames, integrar Manrope local y comprobar la navegación.
-- [ ] Inicio · incorporar JPEG original, validar recortes y renovar capturas antes de aprobar.
-- [ ] Reproducir hero y estudio con fotografías definitivas.
+- [x] Inicio · incorporar JPEG original, validar recortes y renovar capturas antes de aprobar.
+- [x] Reproducir hero y estudio con fotografías definitivas.
 - [ ] Ajustar retículas, pesos tipográficos y espaciados desde Figma.
-- [ ] Incorporar imágenes optimizadas, textos y créditos reales/ficticios claramente diferenciados.
+- [x] Integrar nueve fotos locales, verificar sus variantes y comprobar el contraste en Inicio.
+- [ ] Confirmar textos, licencias y créditos antes de publicar.
 - [ ] Aceptación visual en escritorio y móvil.
 
 ## F3 — Proyectos

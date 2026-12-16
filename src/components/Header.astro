@@ -1,19 +1,55 @@
 ---
-const links = ['Estudio', 'Proyectos', 'Contacto'];
+import { getImage } from 'astro:assets';
+import hero from '../assets/hero.jpg';
+
+const background = await getImage({ src: hero, width: 720, format: 'webp', quality: 85 });
 const base = import.meta.env.BASE_URL;
+const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
+  const href = base + label.toLowerCase() + '/';
+  return { label, href, current: Astro.url.pathname === href };
+});
 ---
 <header>
   <nav aria-label="Navegación principal">
-    <button type="button" popovertarget="menu">MENU</button>
-    <div id="menu" popover="auto">
-      <a class="home" href={base}>Inicio</a>
-      {links.map(label => {
-        const href = base + label.toLowerCase() + '/';
-        return <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>;
-      })}
+    <button type="button" class="trigger" commandfor="mobile-menu" command="show-modal"
+      aria-haspopup="dialog" aria-controls="mobile-menu">MENU</button>
+    <div id="menu">
+      <a class="home" href={base} aria-current={Astro.url.pathname === base ? 'page' : undefined}>Inicio</a>
+      {links.map(({ href, label, current }) =>
+        <a href={href} aria-current={current ? 'page' : undefined}>{label}</a>
+      )}
     </div>
   </nav>
+  <dialog id="mobile-menu" aria-label="Menú principal" style={`--photo: url("${background.src}")`}>
+    <div class="panel">
+      <button class="close" type="button" commandfor="mobile-menu" command="close" aria-label="Cerrar menú">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <path d="M2 2L16 16M16 2L2 16" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </button>
+      <a class="brand" href={base} aria-label="Intersticio — Inicio">INTERSTICIO</a>
+      <nav aria-label="Navegación móvil">
+        {links.map(({ href, label, current }) =>
+          <a href={href} aria-current={current ? 'page' : undefined}>{label}</a>
+        )}
+      </nav>
+    </div>
+  </dialog>
 </header>
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#mobile-menu');
+  if (menu) {
+    const trigger = document.querySelector<HTMLButtonElement>('.trigger');
+    if (!('commandForElement' in HTMLButtonElement.prototype)) {
+      trigger?.addEventListener('click', () => menu.showModal());
+      menu.querySelector('.close')?.addEventListener('click', () => menu.close());
+    }
+    window.matchMedia('(max-width: 700px)').addEventListener('change', event => {
+      if (!event.matches && menu.open) menu.close();
+    });
+    window.addEventListener('pagehide', () => menu.close());
+  }
+</script>
 <style>
   header {
     position: absolute;
@@ -42,23 +78,90 @@ const base = import.meta.env.BASE_URL;
 
   @media (min-width:701px) {
     .home { position:absolute; left:7%; }
+    .home[aria-current="page"] { background:white; padding-inline:.4em; }
     nav:not(:hover) .home:not(:focus) { clip-path:inset(50%); }
   }
   @media (max-width:700px) {
     header { top: 7.21393vw; font-size: 16px; }
-    button { display: inline-block; padding: 10px; margin: -10px 0 -10px 8px; }
-    #menu {
-      display: none;
-      position: absolute;
-      inset: 16vw auto auto 50%;
-      transform: translateX(-50%);
-      width: max-content;
-      background: white;
-      padding: 8px 24px;
-      flex-direction: column;
-      gap: 0;
+    .trigger { display: inline-block; padding: 10px; margin: -10px 0 -10px 8px; }
+    #menu { display: none; }
+  }
+
+  :global(html:has(#mobile-menu[open])) { overflow: hidden; }
+  dialog {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    color: black;
+    background: white;
+    overscroll-behavior: contain;
+    opacity: 0;
+  }
+  dialog::backdrop { background: transparent; }
+  dialog[open] { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog {
+      transition: opacity 250ms ease;
+      transition: opacity 250ms ease, display 250ms allow-discrete, overlay 250ms allow-discrete;
     }
-    #menu:popover-open { display: flex; }
-    a { padding: 12px; }
+    @starting-style { dialog[open] { opacity: 0; } }
+  }
+  .panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    padding-block: max(88px, 21vw, calc(env(safe-area-inset-top) + 80px));
+  }
+  .panel::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    background: center / cover no-repeat var(--photo);
+    filter: blur(8px) brightness(.9);
+    opacity: .5;
+  }
+  .brand {
+    text-decoration: none;
+    position: absolute;
+    top: max(5.7vw, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: clamp(22px, 7.96vw, 42px);
+    letter-spacing: .2em;
+    padding-left: .2em;
+    line-height: 1.35;
+  }
+  .close {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: max(0px, env(safe-area-inset-top));
+    right: calc(9vw - 22px);
+    width: 44px;
+    height: 44px;
+  }
+  .panel nav {
+    display: grid;
+    justify-items: center;
+    gap: clamp(12px, 4.5vw, 26px);
+    text-transform: uppercase;
+    font-size: clamp(20px, 5.97vw, 32px);
+  }
+  .panel nav a { display: grid; align-items: center; min-height: 44px; }
+  @media (max-height: 480px) {
+    .panel { padding-block: calc(60px + env(safe-area-inset-top)); }
+    .brand { top: max(6px, env(safe-area-inset-top)); font-size: min(7vw, 28px); }
+    .panel nav { gap: 8px; font-size: 22px; }
   }
 </style>

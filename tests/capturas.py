@@ -17,5 +17,13 @@ with sync_playwright() as pw:
             d.mkdir(exist_ok=True)
             p.goto("http://localhost:8792/intersticio/" + path)
             p.evaluate("document.fonts.ready")
+            p.evaluate("""async () => {
+                await Promise.all(Array.from(document.images, image => {
+                    image.loading = "eager";
+                    image.decoding = "sync";
+                    return image.decode();
+                }));
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            }""")
             print(d, w, p.evaluate("document.documentElement.scrollHeight"))
             p.screenshot(path=d / (name + ".png"), full_page=True)

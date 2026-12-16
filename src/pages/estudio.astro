@@ -1,10 +1,14 @@
 ---
+import Photo from '../components/Photo.astro';
+import studio from '../assets/studio.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Estudio" description="Conoce la mirada de Intersticio sobre la materia, la luz y el contexto.">
   <section class="page">
     <h1 class="page-title">Estudio</h1>
-    <div class="frame" aria-hidden="true"></div>
+    <div class="frame">
+      <Photo src={studio} alt="Escalera curva de peldaños suspendidos en una sala iluminada por ventanales" ratio={1104 / 636} sizes="(max-width: 700px) 85vw, 86.25vw" priority />
+    </div>
     <div class="columns">
       <h2>El espacio no es lo que<br />queda.<br /><br />Es lo que construimos.</h2>
       <p>Entendemos la arquitectura como una relación entre materia, luz y contexto.<br />

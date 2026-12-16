@@ -6,7 +6,7 @@ Demo estática en Astro 5 y CSS nativo para Atmósfera Studio. URL prevista `htt
 
 Con Node 24, ejecutar `npm ci` y `npm run dev`. Abrir `/intersticio/`. Para verificar la distribución ejecutar `npm run check`, `npm run build` y `npx wrangler dev --local --port 8787`. Usar un directorio de compilación limpio, especialmente al cambiar desde la configuración anterior.
 
-Astro usa `base` para generar URL y `outDir` para escribir las páginas en `dist/intersticio/`. Cada página tiene su propio `index.html`. Usar `import.meta.env.BASE_URL` (incluye barra final) más una ruta sin barra inicial para enlaces y recursos de public. Astro resuelve las importaciones de CSS y scripts. Las fotos siguen pendientes.
+Astro usa `base` para generar URL y `outDir` para escribir las páginas en `dist/intersticio/`. Cada página tiene su propio `index.html`. Usar `import.meta.env.BASE_URL` (incluye barra final) más una ruta sin barra inicial para enlaces y recursos de public. Astro resuelve las importaciones de CSS y scripts. Astro genera las variantes de imagen bajo `/intersticio/_astro/`.
 
 ## Cloudflare Workers Static Assets
 
@@ -30,7 +30,7 @@ El formulario usa el método HTML dialog sin diálogo asociado, controles sin no
 
 ## Revisión de las cinco páginas
 
-La lámina proporcionada guía las proporciones. Los nueve espacios grises corresponden a [fotografías pendientes](IMAGE_ASSETS.md). El contenido de los proyectos es demostrativo. Solo Casa Umbral dispone de ficha. Sus enlaces anterior y siguiente llevan a las tarjetas de Patio Interior y Pabellón Norte. El enlace a Inicio aparece al pasar el puntero por la navegación, al enfocarlo con teclado y en el menú móvil.
+La lámina proporcionada guía las proporciones. Las [nueve fotografías locales](IMAGE_ASSETS.md) se integran con astro:assets. El contenido de los proyectos es demostrativo. Solo Casa Umbral dispone de ficha. Sus enlaces anterior y siguiente llevan a las tarjetas de Patio Interior y Pabellón Norte. El enlace a Inicio aparece al pasar el puntero por la navegación, al enfocarlo con teclado y en el menú móvil.
 
 | Página | Escritorio | Móvil |
 | --- | --- | --- |
@@ -46,7 +46,13 @@ Capturas completas realizadas en Chromium con ventanas de 1280 × 1200 y 402 × 
 
 Tras instalar y compilar, ejecutar `npx wrangler dev --local --port 8792`. Desde otra terminal con Python, Playwright y Chromium en `/usr/bin/chromium`, ejecutar `python tests/preview.py` y `python tests/capturas.py`. El segundo comando actualiza los PNG de docs.
 
-- npm ci y build correctos, cinco páginas. Astro check analizó 11 archivos sin diagnósticos.
+- npm ci y build correctos, cinco páginas. Astro check analizó 12 archivos sin diagnósticos.
 - Chromium con y sin JS a 320, 390, 402, 700, 701, 768, 1024, 1280 y 1440 px. Acceso directo, recarga, canonical, un h1 por página, enlaces, apertura y cierre del menú y ausencia de desbordamiento horizontal.
 - Salto con teclado, ficha y anclas del listado. Contacto con Enter y clic sin solicitudes ni cambios de URL, cookies o almacenamiento web.
-- Comparación visual de los diez estados con la referencia. Pendientes los encuadres, contraste sobre la foto de Inicio y aprobación del contenido.
+- Comparación visual de los diez estados con la referencia. En Inicio se muestreó el fondo bajo los glifos negros en Chromium a escala 1× en los nueve anchos. Mínimo observado de 16,98:1 en reposo. El enlace contextual Inicio lleva fondo blanco sobre la fachada oscura. Pendiente la aprobación editorial.
+
+### Menú móvil
+
+[Captura desde Contacto a 402 × 874](docs/menu/movil.png). La fotografía de Inicio se llama `src/assets/hero.jpg`. El diálogo usa una variante WebP de 720 px en las cinco rutas, con desenfoque de 8 px y velo blanco al 50 %. Se abre con los controles nativos de diálogo y cuenta con un respaldo JavaScript para navegadores sin soporte de commandfor.
+
+Ejecutar `python tests/menu.py` contra el mismo servidor de pruebas. En Chromium se verificaron el centrado, el bloqueo de desplazamiento, el cierre con X, la restauración del foco, el fundido y el cambio a escritorio. La prueba general cubre Escape y movimiento reducido con y sin JavaScript.

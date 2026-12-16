@@ -6,7 +6,7 @@
 - Prioridad: fidelidad a Figma, semántica, accesibilidad, rendimiento y simplicidad.
 - No agregar React, Tailwind, GSAP, CMS o backend sin justificación y autorización.
 - Mantener arquitectura por componentes; proyectos mediante Content Collections en F3.
-- Conservar Manrope local. Reservar los espacios fotográficos según IMAGE_ASSETS.md hasta recibir originales. Los textos son de demostración.
+- Conservar Manrope local. Mantener intactos los originales de IMAGE_ASSETS.md y generar variantes con astro:assets. Los textos son de demostración.
 - Publicar únicamente bajo `https://demo.atmosferastudio.cl/intersticio/` con Worker independiente. No modificar el índice, otros Workers ni desplegar sin autorización.
 - Usar `import.meta.env.BASE_URL` y barra final en páginas. Mantener `dist/intersticio/` dentro de la raíz de assets de Wrangler.
 - Formularios: no fingir un envío real; no transmitir ni guardar datos con o sin JavaScript.

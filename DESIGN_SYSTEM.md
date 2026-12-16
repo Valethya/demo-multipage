@@ -39,10 +39,10 @@ Captura de Figma proporcionada en la conversación (15-12-2026): Inicio, Estudio
 | Posición superior del título | 344 | 376 |
 | Posición superior del subtítulo | 483 | 457 |
 | Lema (x, y) | 695, 649 | 205, 566 |
-| Foto prevista | ancho completo, alineación inferior | altura completa, centrada |
+| Fotografía | ancho completo, alineación inferior | altura completa, centrada |
 
-Se conserva la proporción de cada frame. El cambio a menú móvil en 700 px y el desplegable nativo sin animación son decisiones de implementación. El frame solo define el estado cerrado.
+Se conserva la proporción de cada frame. Hasta 700 px se usa un diálogo modal de 100dvh. La marca enlaza a Inicio y la X cierra el menú. Movimiento reducido desactiva el fundido de 250 ms.
 
 ## Páginas interiores
 
-Ancho de contenido aproximado del 86,25 % en escritorio y 85 % en móvil. Las retículas dobles pasan a una columna hasta 700 px. La galería conserva ambos marcos en orden vertical. Contacto mantiene la mitad izquierda libre en escritorio y es la única vista con pie negro. Usar gris #E8E8E8 para fotografías interiores y #F5F5F5 para el fondo de Inicio. Sin animaciones.
+Ancho de contenido aproximado del 86,25 % en escritorio y 85 % en móvil. Las retículas dobles pasan a una columna hasta 700 px. La galería conserva ambos marcos en orden vertical. Contacto mantiene la mitad izquierda libre en escritorio y es la única vista con pie negro. Los fondos #E8E8E8 y #F5F5F5 se conservan durante la carga de las fotografías. El único movimiento es la transición del menú.

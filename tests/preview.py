@@ -35,6 +35,18 @@ with sync_playwright() as pw:
                 assert p.evaluate(
                     "document.documentElement.scrollWidth<=innerWidth && document.styleSheets.length>0 && getComputedStyle(document.documentElement).scrollBehavior=='auto'"
                 ), (path, w)
+                images = p.locator("main img")
+                assert images.count() == [1, 1, 4, 3, 0][paths.index(path)]
+                for image in images.all():
+                    assert image.get_attribute("alt") or path == base
+                    assert image.get_attribute("srcset") and image.get_attribute("sizes")
+                    if w in (402, 1280):
+                        image.scroll_into_view_if_needed()
+                        image.evaluate("img => img.decode()")
+                        src = image.evaluate("img => img.currentSrc")
+                        assert src.startswith(root + base + "_astro/") and src.endswith(".webp")
+                if w in (402, 1280):
+                    p.evaluate("window.scrollTo(0, 0)")
                 for a in p.locator("a").all():
                     assert a.get_attribute("href") in paths + [
                         "#contenido",

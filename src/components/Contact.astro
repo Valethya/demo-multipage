@@ -3,7 +3,7 @@
     <form method="dialog" autocomplete="off" id="contact-form">
       <label>Nombre<input type="text" required /></label>
       <label>Correo<input type="email" required /></label>
-      <label>Tipo de proyecto<select required><option value=""></option><option>Residencial</option><option>Comercial</option><option>Otro</option></select></label>
+      <div class="project-field"><label for="project-type">Tipo de proyecto</label><div class="select-wrap"><select id="project-type" required><option value=""></option><option>Residencial</option><option>Comercial</option><option>Otro</option></select><details class="custom-select" hidden><summary aria-label="Tipo de proyecto"><span class="selected-value"></span><span aria-hidden="true">⌄</span></summary><div class="select-options">{['Residencial','Comercial','Otro'].map(option => <button type="button" data-value={option}>{option}</button>)}</div></details></div></div>
       <label>Cuéntanos tu idea<textarea rows="2" required></textarea></label>
       <noscript>Activa JavaScript para ver el resultado de la validación.</noscript>
       <button type="submit">Enviar</button>
@@ -13,6 +13,29 @@
 <script>
   const form=document.querySelector<HTMLFormElement>('#contact-form');
   const feedback=document.querySelector<HTMLElement>('#form-feedback');
+  const select = document.querySelector<HTMLSelectElement>('#project-type');
+  const custom = document.querySelector<HTMLDetailsElement>('.custom-select');
+  if (select && custom) {
+    custom.hidden = false;
+    select.classList.add('enhanced');
+    select.tabIndex = -1;
+    const summary = custom.querySelector('summary');
+    const value = custom.querySelector('.selected-value');
+    const sync = () => {
+      if (value) value.textContent = select.value;
+      summary?.setAttribute('aria-label', 'Tipo de proyecto: ' + (select.value || 'sin seleccionar'));
+      custom.querySelectorAll<HTMLButtonElement>('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.value === select.value)));
+    };
+    custom.querySelectorAll<HTMLButtonElement>('button').forEach(button => button.addEventListener('click', () => {
+      select.value = button.dataset.value || '';
+      select.dispatchEvent(new Event('input', {bubbles:true}));
+      sync(); custom.open = false; summary?.focus();
+    }));
+    select.addEventListener('invalid', event => { event.preventDefault(); custom.open = true; summary?.focus(); if(feedback) feedback.textContent = 'Selecciona un tipo de proyecto.'; });
+    document.addEventListener('click', event => { if(event.target instanceof Node && !custom.contains(event.target)) custom.open = false; });
+    custom.addEventListener('keydown', event => { if(event.key === 'Escape') { custom.open = false; summary?.focus(); } });
+    sync();
+  }
   form?.addEventListener('input', () => {
     if (feedback) feedback.textContent = '';
   });
@@ -64,4 +87,19 @@
     input,select,textarea { font-size:max(16px,5vw); margin-top:5vw; }
     button { padding:5vw; }
   }
+  .project-field { margin-bottom:4.75vw; }
+  .project-field label { margin-bottom:0; }
+  .select-wrap { position:relative; }
+  select.enhanced { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .custom-select { position:relative; font-size:max(16px,1.5vw); }
+  .custom-select summary { display:flex; justify-content:space-between; align-items:center; min-height:1.5em; border-bottom:1px solid; cursor:pointer; list-style:none; }
+  .custom-select summary::-webkit-details-marker { display:none; }
+  .custom-select summary:focus-visible { outline:2px solid; outline-offset:4px; }
+  .custom-select[open] summary > span:last-child { transform:rotate(180deg); }
+  .select-options { position:absolute; top:100%; left:0; right:0; z-index:2; background:white; border:1px solid black; border-top:0; }
+  .select-options button { display:block; padding:10px 12px; background:white; color:black; text-align:left; text-transform:none; letter-spacing:0; font:inherit; }
+  .select-options button:hover,.select-options button:focus-visible,.select-options button[aria-pressed="true"] { background:#eee; }
+  @media(min-width:701px) { .project-field { margin-bottom:clamp(12px,3.8dvh,52px); } .custom-select { font-size:clamp(16px,2.3dvh,24px); } }
+  @media(min-width:701px) and (max-height:600px) { .project-field { margin-bottom:10px; } .select-options button { grid-column:auto; } }
+  @media(max-width:700px) { .project-field { margin-bottom:12vw; } .custom-select { margin-top:5vw; font-size:max(16px,5vw); } }
 </style>

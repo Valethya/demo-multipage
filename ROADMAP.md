@@ -10,11 +10,14 @@ Construir una demo multipágina de estudio de arquitectura en Astro, fiel a los 
 - [x] Crear layout base, tokens CSS, navegación, footer y estructura inicial de páginas.
 - [x] Validar instalación reproducible, build y astro check. Resultados en README.md.
 - [x] Verificar cinco rutas, metadatos, responsive, teclado y contacto sin transmisión en Wrangler local.
-- [ ] Confirmar tipografías, fotografías originales y dimensiones exactas de Figma.
+- [x] Confirmar Manrope 600 y dimensiones de Inicio. La integración fotográfica continúa en F2.
 
 **Criterios:** rutas accesibles, estructura semántica, metadatos por página, responsive básico y sin dependencias visuales innecesarias.
 
 ## F2 — Fidelidad visual
+- [x] Implementar las cinco vistas con marcos neutros y documentar nueve recursos en IMAGE_ASSETS.md.
+- [x] Revisar las capturas de escritorio y móvil y validar nueve anchos. Evidencia en README.md.
+- [x] Compartir navegación y comprobar formulario local con y sin JavaScript.
 - [x] Inicio · extraer medidas de ambos frames, integrar Manrope local y comprobar la navegación.
 - [ ] Inicio · incorporar JPEG original, validar recortes y renovar capturas antes de aprobar.
 - [ ] Reproducir hero y estudio con fotografías definitivas.
@@ -29,7 +32,7 @@ Construir una demo multipágina de estudio de arquitectura en Astro, fiel a los 
 - [ ] Verificar todas las rutas y estados sin recursos.
 
 ## F4 — Contacto
-- [ ] Completar validación de formulario y estados accesibles.
+- [x] Validar campos obligatorios y correo, con aviso de demostración y estado accesible.
 - [ ] Mantener envío como demostración explícita hasta contar con backend seguro.
 - [ ] Nunca simular envíos reales ni almacenar datos personales en la demo.
 

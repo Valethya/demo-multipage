@@ -28,23 +28,25 @@ El formulario usa el método HTML dialog sin diálogo asociado, controles sin no
 - Contacto con datos de prueba válidos, Enter y clic en ambos modos. Cero solicitudes, URL intacta, sin cookies ni entradas en localStorage o sessionStorage.
 - Wrangler local devolvió 307 hacia la barra final en `/intersticio` y `/intersticio/estudio`. Devolvió 404 en `/`, `/otra/`, `/intersticio-extra/` y `/intersticio/no/`. Esto verifica el contenido del Worker aislado. La selección de Worker en el dominio real sigue sin probarse.
 
-## Inicio · revisión parcial
+## Revisión de las cinco páginas
 
-[Escritorio 1280 × 1200](docs/inicio/escritorio.png) · [Móvil 402 × 874](docs/inicio/movil.png). Capturas de la implementación sin fotografía, fuera del directorio de publicación. Para la preview interactiva usar Wrangler local y abrir `http://localhost:8787/intersticio/`.
+La lámina proporcionada guía las proporciones. Los nueve espacios grises corresponden a [fotografías pendientes](IMAGE_ASSETS.md). El contenido de los proyectos es demostrativo. Solo Casa Umbral dispone de ficha. Sus enlaces anterior y siguiente llevan a las tarjetas de Patio Interior y Pabellón Norte. El enlace a Inicio aparece al pasar el puntero por la navegación, al enfocarlo con teclado y en el menú móvil.
 
-La fotografía de [Unsplash](https://images.unsplash.com/photo-1527576539890-dfa815648363?q=80&w=1065&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D) quedó bloqueada por la red. Figma MCP entregó las propiedades de los rellenos, pero agotó la cuota durante la lectura del JPEG. El sitio solo busca el archivo local. Para recuperar la foto a resolución original desde una red con acceso y sin sobrescribir otro archivo, ejecutar desde la raíz
+| Página | Escritorio | Móvil |
+| --- | --- | --- |
+| Inicio | [1280 px](docs/inicio/escritorio.png) | [402 px](docs/inicio/movil.png) |
+| Estudio | [1280 px](docs/estudio/escritorio.png) | [402 px](docs/estudio/movil.png) |
+| Proyectos | [1280 px](docs/proyectos/escritorio.png) | [402 px](docs/proyectos/movil.png) |
+| Casa Umbral | [1280 px](docs/casa-umbral/escritorio.png) | [402 px](docs/casa-umbral/movil.png) |
+| Contacto | [1280 px](docs/contacto/escritorio.png) | [402 px](docs/contacto/movil.png) |
 
-```sh
-mkdir -p src/assets
-curl --fail --location --remove-on-error --no-clobber 'https://images.unsplash.com/photo-1527576539890-dfa815648363' -o src/assets/inicio.jpg
-npm run build
-```
+Capturas completas realizadas en Chromium con ventanas de 1280 × 1200 y 402 × 874. La altura de la imagen aumenta con el contenido.
 
-Verificar el formato, orientación y encuadres antes de confirmar el archivo. Astro genera variantes locales al encontrar el JPEG. No se ha validado esa generación aún.
+### Reproducir la revisión
 
-### Pruebas de Inicio
+Tras instalar y compilar, ejecutar `npx wrangler dev --local --port 8792`. Desde otra terminal con Python, Playwright y Chromium en `/usr/bin/chromium`, ejecutar `python tests/preview.py` y `python tests/capturas.py`. El segundo comando actualiza los PNG de docs.
 
-- `npm ci`, `npm run check` (11 archivos sin diagnósticos) y `npm run build` (5 páginas). Sin fotografía.
-- Chromium y Playwright a 320, 390, 402, 600, 701, 768, 1024, 1280 y 1440 px. Sin desplazamiento horizontal. Navegación a Estudio y apertura y cierre con Escape del menú móvil sin JS.
-- Wrangler local con y sin JS a 320, 390, 768 y 1440 px. Acceso directo y recarga en las cinco rutas, canonical, salto de teclado y navegación. Contacto sin peticiones ni almacenamiento web.
-- Comparación visual parcial con Figma en 1280 × 1200 y 402 × 874. Se revisaron la composición y los textos. Quedan diferencias menores en el renderizado de los caracteres y falta comprobar el contraste sobre la foto.
+- npm ci y build correctos, cinco páginas. Astro check analizó 11 archivos sin diagnósticos.
+- Chromium con y sin JS a 320, 390, 402, 700, 701, 768, 1024, 1280 y 1440 px. Acceso directo, recarga, canonical, un h1 por página, enlaces, apertura y cierre del menú y ausencia de desbordamiento horizontal.
+- Salto con teclado, ficha y anclas del listado. Contacto con Enter y clic sin solicitudes ni cambios de URL, cookies o almacenamiento web.
+- Comparación visual de los diez estados con la referencia. Pendientes los encuadres, contraste sobre la foto de Inicio y aprobación del contenido.

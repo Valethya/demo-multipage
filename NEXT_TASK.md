@@ -1,8 +1,10 @@
-# Intersticio — Completar Inicio
+# Próxima fase — Fotografías y validación
 
-PR #1 en borrador. La implementación parcial está en la rama feat/intersticio-foundation. F1 sigue pendiente de confirmar los recursos de las demás vistas. No avanzar a otras páginas sin autorización.
+Las cinco páginas del PR #1 ya cuentan con maquetación responsive. Usar las diez capturas vinculadas en README.md como referencia previa a la integración.
 
-1. Recuperar el JPEG completo de Inicio según README.md. El adjunto visual coincide con Figma. No usar fragmentos incompletos ni exportaciones del frame como fondo.
-2. Confirmar el encuadre inferior de escritorio y el centrado horizontal móvil. Tras incorporar el archivo, sustituir la carga opcional por una importación directa.
-3. Repetir las pruebas del README con foto, revisar contraste y comparar en 1280 × 1200 y 402 × 874. Actualizar docs/inicio y el PR.
-4. Mantener la subruta /intersticio/. No desplegar ni fusionar.
+1. Recibir las nueve fotografías según IMAGE_ASSETS.md y confirmar créditos, derechos y textos.
+2. Integrar variantes optimizadas locales y comprobar los recortes por dispositivo, especialmente Inicio. Revisar contraste, carga y estabilidad del diseño.
+3. Repetir las pruebas y capturas del README, comparar con la lámina y registrar ajustes.
+4. En F3 crear las demás fichas y cambiar los enlaces entre proyectos. Hoy apuntan a tarjetas válidas del listado.
+
+Mantener el PR en borrador y la base /intersticio/. Sin merge ni despliegue hasta recibir autorización.

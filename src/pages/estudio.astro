@@ -2,20 +2,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="Estudio" description="Conoce la mirada de Intersticio sobre la materia, la luz y el contexto.">
-  <section class="container section">
+  <section class="page">
     <h1 class="page-title">Estudio</h1>
-    <div class="studio-photo image-placeholder" role="img" aria-label="Fotografía del estudio pendiente de incorporar">Imagen del estudio pendiente</div>
-    <div class="studio-intro">
-      <h2>El espacio no es lo que queda.<br/>Es lo que construimos.</h2>
-      <p>Entendemos la arquitectura como una relación entre materia, luz y contexto. Cada proyecto es una oportunidad para observar y explorar nuevas formas de habitar.</p>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="columns">
+      <h2>El espacio no es lo que<br />queda.<br /><br />Es lo que construimos.</h2>
+      <p>Entendemos la arquitectura como una relación entre materia, luz y contexto.<br />
+      Cada proyecto es una oportunidad para observar y explorar nuevas formas de habitar.
+      Nos interesa cómo se recorre un lugar, dónde se detiene la mirada y qué sucede entre las formas que lo definen.</p>
     </div>
   </section>
 </BaseLayout>
 <style>
-h1 { margin-bottom: 26px; }
-.studio-photo { aspect-ratio: 16/7; }
-.studio-intro { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,7vw,100px); margin-top:28px; align-items:start; }
-h2 { font-size:clamp(1rem,2vw,1.55rem); font-weight:500; line-height:1.45; }
-p { max-width:38ch; font-size:.82rem; }
-@media(max-width:650px) { .studio-photo { aspect-ratio:4/3; } .studio-intro { grid-template-columns:1fr; gap:14px; } }
+  .frame { aspect-ratio: 1104 / 636; margin-bottom: 4.6vw; }
+  h2 { font-size: max(20px, 2.65vw); letter-spacing: .05em; line-height: 1.22; margin: 0; }
+  p { font-size: max(15px, 1.42vw); line-height: 1.23; }
+  @media(max-width:700px) {
+    .page { padding-top: 13vw; }
+    .frame { margin-bottom: 16vw; }
+    h2 { font-size: 5.5vw; }
+    p { font-size: max(14px, 3.7vw); }
+  }
 </style>

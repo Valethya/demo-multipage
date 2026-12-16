@@ -3,22 +3,25 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 const base = import.meta.env.BASE_URL;
 const projects = [
- {title:'Casa Umbral',category:'Residencial',number:'01',href:base + 'proyectos/casa-umbral/'},
- {title:'Pabellón Norte',category:'Cultural',number:'02'},
- {title:'Edificio Eje',category:'Corporativo',number:'03'},
- {title:'Patio Interior',category:'Residencial',number:'04'},
+ {title:'Casa Umbral',category:'Residencial',slug:'casa-umbral',number:'01',href:base + 'proyectos/casa-umbral/'},
+ {title:'Pabellón Norte',category:'Cultural',slug:'pabellon-norte',number:'02'},
+ {title:'Edificio Eje',category:'Corporativo',slug:'edificio-eje',number:'03'},
+ {title:'Patio Interior',category:'Residencial',slug:'patio-interior',number:'04'},
 ];
 ---
 <BaseLayout title="Proyectos" description="Explora los proyectos de demostración de Intersticio.">
-  <section class="container section">
+  <section class="page">
     <h1 class="page-title">Proyectos</h1>
-    <div class="projects-grid">{projects.map(project => <ProjectCard {...project} />)}</div>
-    <p class="demo-note">Proyectos de demostración. Fotografías y fichas definitivas pendientes.</p>
+    <div class="columns">{projects.map(project => <ProjectCard {...project} />)}</div>
   </section>
 </BaseLayout>
 <style>
-h1 { margin-bottom:28px; }
-.projects-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,5vw,64px) 20px; }
-.demo-note { margin-top:52px; color:var(--color-muted); font-size:.7rem; }
-@media(max-width:600px) { .projects-grid { grid-template-columns:1fr; gap:34px; } }
+  .page { padding-top: 13vw; }
+  .page-title { margin-bottom: 1.65vw; }
+  .columns { row-gap: 7.6vw; }
+  @media(max-width:700px) {
+    .page { padding-top: 20vw; }
+    .page-title { margin-bottom: 21vw; }
+    .columns { row-gap: 13vw; }
+  }
 </style>

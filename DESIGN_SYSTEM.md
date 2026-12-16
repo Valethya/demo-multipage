@@ -6,13 +6,13 @@ Sitio de arquitectura editorial: blanco, negro y grises; fotografía arquitectó
 ## Tokens iniciales
 - Fondo: #FFFFFF
 - Superficie secundaria: #F5F5F5
-- Texto principal: #111111
-- Texto secundario: #777777
+- Texto principal: #000000
+- Texto secundario: #666666
 - Líneas: #D4D4D4
 - Sin sombras, degradados decorativos, bordes redondeados grandes ni colores de acento.
 
 ## Tipografía
-Usar system-ui como reemplazo **temporal** hasta contar con archivos licenciados y pesos exactos de Figma. No descargar ni distribuir fuentes de pago sin autorización.
+Usar Manrope SemiBold local en las cinco páginas con sans-serif de respaldo. No descargar ni distribuir fuentes de pago sin autorización.
 
 ## Composición
 - Desktop: retícula editorial, contenido con ancho máximo, márgenes generosos.
@@ -27,11 +27,11 @@ Usar system-ui como reemplazo **temporal** hasta contar con archivos licenciados
 - No instalar GSAP ni librerías de animación por defecto.
 
 ## Referencia
-Captura de Figma proporcionada en la conversación (15-12-2026): Inicio, Estudio, Proyectos, Casa Umbral y Contacto, en escritorio y móvil. Aún faltan medidas precisas y recursos originales.
+Captura de Figma proporcionada en la conversación (15-12-2026): Inicio, Estudio, Proyectos, Casa Umbral y Contacto, en escritorio y móvil. Los tamaños de las páginas interiores se estiman desde la lámina adjunta.
 
 ## Inicio · Figma MCP
 
-[Escritorio 1:3](https://www.figma.com/design/2rAKHmWrNkAikhq9Yb1qS9/Untitled?node-id=1-3) y [móvil 8:6](https://www.figma.com/design/2rAKHmWrNkAikhq9Yb1qS9/Untitled?node-id=8-6). Manrope SemiBold 600, WOFF2 latino de Fontsource 5.3.2 con licencia OFL en src/fonts. Solo se aplica a Inicio.
+[Escritorio 1:3](https://www.figma.com/design/2rAKHmWrNkAikhq9Yb1qS9/Untitled?node-id=1-3) y [móvil 8:6](https://www.figma.com/design/2rAKHmWrNkAikhq9Yb1qS9/Untitled?node-id=8-6). Manrope SemiBold 600, WOFF2 latino de Fontsource 5.3.2 con licencia OFL en src/fonts. Las medidas exactas de esta tabla corresponden solo a Inicio.
 
 | Medida en px | 1280 × 1200 | 402 × 874 |
 | --- | --- | --- |
@@ -42,3 +42,7 @@ Captura de Figma proporcionada en la conversación (15-12-2026): Inicio, Estudio
 | Foto prevista | ancho completo, alineación inferior | altura completa, centrada |
 
 Se conserva la proporción de cada frame. El cambio a menú móvil en 700 px y el desplegable nativo sin animación son decisiones de implementación. El frame solo define el estado cerrado.
+
+## Páginas interiores
+
+Ancho de contenido aproximado del 86,25 % en escritorio y 85 % en móvil. Las retículas dobles pasan a una columna hasta 700 px. La galería conserva ambos marcos en orden vertical. Contacto mantiene la mitad izquierda libre en escritorio y es la única vista con pie negro. Usar gris #E8E8E8 para fotografías interiores y #F5F5F5 para el fondo de Inicio. Sin animaciones.

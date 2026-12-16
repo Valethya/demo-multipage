@@ -82,3 +82,9 @@ En escritorio apaisado, la fotografía se prolonga por debajo de la [primera pan
 Inicio añade un margen exterior adaptable entre portada, Estudio, Proyectos y Contacto: 96–160 px en escritorio y 40–64 px en móvil. No altera la altura interna ni el encuadre al acceder desde el menú. Las fichas individuales conservan su composición.
 
 Verificación: `npm ci`, `npm run check` (15 archivos, sin diagnósticos) y `npm run build` (8 HTML) completados. Se comprobó el CSS compilado y la estructura HTML de las ocho rutas. Las pruebas `tests/portatiles.py` y `tests/preview.py` incluyen comprobaciones del nuevo margen; queda pendiente ejecutarlas en Chromium porque el ejecutable no está disponible en este entorno. Wrangler local tampoco pudo iniciar por un error de interfaces de red. Sin despliegue.
+
+### Navegación al final de cada ficha
+
+Los enlaces anterior y siguiente usan tipografía de 14–20 px en escritorio y 14–16 px en móvil, con áreas de interacción de al menos 44 px. En escritorio la galería reserva espacio para la cabecera, los enlaces y los márgenes según la altura disponible. En móvil se mantienen las fotos apiladas y se compacta el espacio antes de la navegación.
+
+Verificación: `npm ci`, `npm run check` (15 archivos, sin diagnósticos), `npm run build` (8 HTML) completados. Se comprobó el HTML de las cuatro fichas, sus enlaces circulares y el CSS compilado, y se calculó el presupuesto de alturas para cinco tamaños de escritorio. La prueba `tests/fichas.py` ahora comprueba la visibilidad conjunta de las fotos y enlaces al final de Casa Umbral, y los enlaces en las otras fichas. Ejecución visual pendiente: el binario de Chromium no está disponible en este entorno. Sin despliegue.

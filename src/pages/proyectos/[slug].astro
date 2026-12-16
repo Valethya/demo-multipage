@@ -40,19 +40,21 @@ const cover = project.cover ?? project;
         <p>{project.description}</p>
       </div>
     </div>
-    {project.gallery.length > 0 && (
-      <div class="columns gallery">
-        {project.gallery.map(({image, alt}) => (
-          <div class="frame">
-            <Photo src={image} alt={alt} ratio={3 / 4} sizes="(max-width: 700px) 85vw, 41.625vw" />
-          </div>
-        ))}
-      </div>
-    )}
-    <nav aria-label="Más proyectos">
-      <a rel="prev" href={projectUrl(previous.id)}>← Proyecto anterior</a>
-      <a rel="next" href={projectUrl(next.id)}>Siguiente proyecto →</a>
-    </nav>
+    <div class:list={['project-end', { 'with-gallery': project.gallery.length > 0 }]}>
+      {project.gallery.length > 0 && (
+        <div class="columns gallery">
+          {project.gallery.map(({image, alt}) => (
+            <div class="frame">
+              <Photo src={image} alt={alt} ratio={3 / 4} sizes="(max-width: 700px) 85vw, 41.625vw" />
+            </div>
+          ))}
+        </div>
+      )}
+      <nav aria-label="Más proyectos">
+        <a rel="prev" href={projectUrl(previous.id)}>← Proyecto anterior</a>
+        <a rel="next" href={projectUrl(next.id)}>Siguiente proyecto →</a>
+      </nav>
+    </div>
   </article>
 </BaseLayout>
 <style>
@@ -64,7 +66,21 @@ const cover = project.cover ?? project;
       grid-template-rows:auto auto minmax(120px, 1fr);
     }
     .intro .lead { aspect-ratio:auto; min-height:0; }
-    .gallery { width:min(100%, 132dvh - 96px + 3vw); margin-inline:auto; }
+    .page {
+      --project-bottom-space: clamp(20px, 3dvh, 40px);
+      --project-nav-gap: clamp(24px, 4dvh, 48px);
+      --project-nav-height: 44px;
+      --project-header-space: max(var(--nav-offset), calc(32px + max(11px, 1.25vw) * 1.45));
+      padding-bottom:var(--project-bottom-space);
+    }
+    /* Reservar la cabecera, los enlaces y sus márgenes antes de calcular la
+       altura de las dos fotos 3:4, para que se vean juntas al final de la ficha. */
+    .with-gallery {
+      --photo-height: max(80px, calc(100dvh - var(--project-header-space) - 12px - var(--project-bottom-space) - var(--project-nav-gap) - var(--project-nav-height)));
+      width:min(100%, calc(var(--photo-height) * 1.5 + 3vw));
+      margin-inline:auto;
+    }
+    nav { margin-top:var(--project-nav-gap); min-height:var(--project-nav-height); }
   }
   a { text-transform: uppercase; letter-spacing: .06em; }
   .back { font-size: clamp(14px, 1.75dvh, 20px); }
@@ -77,15 +93,24 @@ const cover = project.cover ?? project;
   h2 { font-size: max(21px, 2.4vw); margin-bottom: 4vw; letter-spacing: .05em; }
   .gallery { gap: 3vw; }
   .gallery .frame { aspect-ratio: 3 / 4; }
-  nav { display: flex; justify-content: space-between; margin-top: 8vw; font-size: 2.4vw; }
+  nav { display:flex; justify-content:space-between; align-items:center; gap:16px; font-size:clamp(14px, 1.1vw, 20px); }
+  nav a { display:flex; align-items:center; min-height:44px; }
+  nav a:last-child { text-align:right; }
+  @media(min-width:701px) {
+    .with-gallery nav {
+      --project-nav-width: min(86.25vw, max(100%, 520px));
+      width:var(--project-nav-width);
+      margin-inline:calc((100% - var(--project-nav-width)) / 2);
+    }
+  }
   @media(max-width:700px) {
-    .page { padding-bottom:18vw; }
+    .page { padding-bottom:clamp(32px, 8vw, 56px); }
     .page-title { text-align: left; font-size:min(8vw, 6dvh); }
     .description { margin-block: 20vw 29vw; gap: 16vw; font-size: max(16px, 5.65vw); }
     h2 { font-size: 8vw; margin-bottom: 16vw; }
     dl { order: 1; }
     .gallery { gap: 12vw; }
-    nav { flex-direction: column; margin-top: 34vw; gap: 6vw; font-size: max(14px, 4.5vw); }
+    nav { flex-direction:column; align-items:flex-start; margin-top:clamp(32px, 8vw, 56px); gap:12px; font-size:clamp(14px, 3.7vw, 16px); }
     nav a:last-child { align-self: end; }
   }
 </style>

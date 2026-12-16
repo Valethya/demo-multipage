@@ -28,13 +28,27 @@ with sync_playwright() as pw:
             assert bottom <= h, (url, w, bottom)
             if w == 1440 and "patio-interior" in url:
                 page.screenshot(path="docs/patio-interior/portatil.png")
+            page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
+            navigation = page.locator('nav[aria-label="Más proyectos"]')
+            assert navigation.evaluate("el => parseFloat(getComputedStyle(el).fontSize)") <= 20
+            for link in navigation.locator("a").all():
+                box = link.bounding_box()
+                assert box["height"] >= 44 and box["y"] >= 0 and box["y"] + box["height"] <= h + 1, box
             if w > 700 and "casa-umbral" in url:
-                page.locator(".gallery").evaluate("el => el.scrollIntoView()")
+                page.evaluate("window.scrollTo(0, document.documentElement.scrollHeight)")
                 photos = page.locator(".gallery img").all()
                 assert len(photos) == 2
+                nav = page.locator('nav[aria-label="Más proyectos"]')
+                nav_box = nav.bounding_box()
+                header_box = page.locator("header").bounding_box()
+                assert nav_box["y"] + nav_box["height"] <= h + 1, (w, h, nav_box)
+                assert nav.evaluate("el => parseFloat(getComputedStyle(el).fontSize)") <= 20
+                for link in nav.locator("a").all():
+                    box = link.bounding_box()
+                    assert box["height"] >= 44 and box["y"] + box["height"] <= h + 1, box
                 for photo in photos:
                     photo.evaluate("img => img.decode()")
                     box = photo.bounding_box()
-                    assert box["y"] >= 63 and box["y"] + box["height"] <= h, box
+                    assert box["y"] >= header_box["y"] + header_box["height"] - 1 and box["y"] + box["height"] < nav_box["y"], (w, h, box)
                 if w == 1440:
                     page.screenshot(path="docs/casa-umbral/galeria.png")

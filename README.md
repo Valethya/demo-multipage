@@ -50,3 +50,9 @@ Tras instalar y compilar, ejecutar `npx wrangler dev --local --port 8792`. Desde
 - Chromium con y sin JS a 320, 390, 402, 700, 701, 768, 1024, 1280 y 1440 px. Acceso directo, recarga, canonical, un h1 por página, enlaces, apertura y cierre del menú y ausencia de desbordamiento horizontal.
 - Salto con teclado, ficha y anclas del listado. Contacto con Enter y clic sin solicitudes ni cambios de URL, cookies o almacenamiento web.
 - Comparación visual de los diez estados con la referencia. En Inicio se muestreó el fondo bajo los glifos negros en Chromium a escala 1× en los nueve anchos. Mínimo observado de 16,98:1 en reposo. El enlace contextual Inicio lleva fondo blanco sobre la fachada oscura. Pendiente la aprobación editorial.
+
+### Menú móvil
+
+[Captura desde Contacto a 402 × 874](docs/menu/movil.png). La fotografía de Inicio se llama `src/assets/hero.jpg`. El diálogo usa una variante WebP de 720 px en las cinco rutas, con desenfoque de 8 px y velo blanco al 50 %. Se abre con los controles nativos de diálogo y cuenta con un respaldo JavaScript para navegadores sin soporte de commandfor.
+
+Ejecutar `python tests/menu.py` contra el mismo servidor de pruebas. En Chromium se verificaron el centrado, el bloqueo de desplazamiento, el cierre con X, la restauración del foco, el fundido y el cambio a escritorio. La prueba general cubre Escape y movimiento reducido con y sin JavaScript.

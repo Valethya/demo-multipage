@@ -8,12 +8,12 @@ with sync_playwright() as pw:
         p.set_viewport_size(dict(width=w, height=h))
         for path in [
             "",
-            "estudio/",
-            "proyectos/",
             "proyectos/casa-umbral/",
-            "contacto/",
+            "proyectos/pabellon-norte/",
+            "proyectos/edificio-eje/",
+            "proyectos/patio-interior/",
         ]:
-            d = Path("docs") / (path.strip("/").split("/")[-1] or "inicio")
+            d = Path("docs") / (path.strip("/").split("/")[-1] or "landing")
             d.mkdir(exist_ok=True)
             p.goto("http://localhost:8792/intersticio/" + path)
             p.evaluate("document.fonts.ready")

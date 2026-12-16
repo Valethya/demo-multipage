@@ -34,3 +34,9 @@ p { margin-bottom: 0; }
   .page-title { font-size: 11.19403vw; text-align:center; margin-bottom: 19vw; }
   .columns { grid-template-columns: 1fr; gap: 12vw; }
 }
+
+/* Espacio para la cabecera al seguir enlaces a secciones y tarjetas. */
+html { scroll-padding-top: 64px; }
+section.page { padding-block: clamp(48px, 6vw, 112px); }
+section#contacto { padding-bottom: clamp(56px, 8vw, 144px); }
+section.page:focus { outline: none; }

@@ -1,0 +1,80 @@
+---
+import type { InferGetStaticPropsType } from 'astro';
+import Photo from '../../components/Photo.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects, projectUrl } from '../../data/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map(({ id, data }, index) => ({
+    params: { slug: id },
+    props: {
+      project: data,
+      previous: projects[(index + projects.length - 1) % projects.length],
+      next: projects[(index + 1) % projects.length],
+    },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { project, previous, next } = Astro.props;
+const cover = project.cover ?? project;
+---
+<BaseLayout title={project.title} description={project.description}>
+  <article class="page">
+    <a class="back" href={import.meta.env.BASE_URL + '#proyectos'}>← Volver a proyectos</a>
+    <h1 class="page-title">{project.title}</h1>
+    <div class="frame lead">
+      <Photo src={cover.image} alt={cover.alt} ratio={1104 / 708} sizes="(max-width: 700px) 85vw, 86.25vw" priority />
+    </div>
+    <div class="columns description">
+      <dl>
+        <dt>Tipología</dt><dd>{project.category}</dd>
+        {project.area && <><dt>Superficie</dt><dd>{project.area}</dd></>}
+        {project.year && <><dt>Año</dt><dd>{project.year}</dd></>}
+      </dl>
+      <div>
+        <h2>{project.headline}</h2>
+        <p>{project.description}</p>
+      </div>
+    </div>
+    {project.gallery.length > 0 && (
+      <div class="columns gallery">
+        {project.gallery.map(({image, alt}) => (
+          <div class="frame">
+            <Photo src={image} alt={alt} ratio={3 / 4} sizes="(max-width: 700px) 85vw, 41.625vw" />
+          </div>
+        ))}
+      </div>
+    )}
+    <nav aria-label="Más proyectos">
+      <a rel="prev" href={projectUrl(previous.id)}>← Proyecto anterior</a>
+      <a rel="next" href={projectUrl(next.id)}>Siguiente proyecto →</a>
+    </nav>
+  </article>
+</BaseLayout>
+<style>
+  .page { padding-block: 14.5vw 4vw; }
+  a { text-transform: uppercase; letter-spacing: .06em; }
+  .back { font-size: max(14px, 1.65vw); }
+  .page-title { margin-block: 2vw 10vw; }
+  .lead { aspect-ratio: 1104 / 708; }
+  .description { margin-block: 4vw 11vw; font-size: max(16px, 1.9vw); line-height: 1.25; }
+  dl, dd { margin: 0; }
+  dl { padding-left: .75em; border-left: 1px solid var(--color-rule); color: #555; }
+  dt { text-transform: uppercase; }
+  h2 { font-size: max(21px, 2.4vw); margin-bottom: 4vw; letter-spacing: .05em; }
+  .gallery { gap: 3vw; }
+  .gallery .frame { aspect-ratio: 3 / 4; }
+  nav { display: flex; justify-content: space-between; margin-top: 8vw; font-size: 2.4vw; }
+  @media(max-width:700px) {
+    .page { padding-block: 25vw 18vw; }
+    .page-title { text-align: left; max-width: 100%; margin-block: 10vw 11vw; }
+    .description { margin-block: 20vw 29vw; gap: 16vw; font-size: max(16px, 5.65vw); }
+    h2 { font-size: 8vw; margin-bottom: 16vw; }
+    dl { order: 1; }
+    .gallery { gap: 12vw; }
+    nav { flex-direction: column; margin-top: 34vw; gap: 6vw; font-size: max(14px, 4.5vw); }
+    nav a:last-child { align-self: end; }
+  }
+</style>

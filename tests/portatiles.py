@@ -12,7 +12,7 @@ with sync_playwright() as pw:
         page.goto("http://localhost:8792/intersticio/")
         page.evaluate("document.fonts.ready")
         page.evaluate("document.images[0].decode()")
-        assert page.evaluate("document.documentElement.scrollHeight === innerHeight")
+        assert page.evaluate("Math.round(document.querySelector('main > section').getBoundingClientRect().height) === innerHeight")
         bottom = 0
         for selector in ["#menu", "h1", ".subtitle", ".caption"]:
             box = page.locator(selector).bounding_box()

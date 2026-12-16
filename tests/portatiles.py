@@ -16,7 +16,15 @@ with sync_playwright() as pw:
         photo_height = photo.bounding_box()["height"]
         assert photo_height > height
         assert photo.evaluate("img => getComputedStyle(img).objectPosition") == "50% 100%"
-        assert abs(page.locator("#estudio").bounding_box()["y"] - photo_height) < 1
+        expected_gap = max(96, min(width * .10, 160))
+        for previous, following in [
+            ("main > section:first-child", "#estudio"),
+            ("#estudio", "#proyectos"),
+            ("#proyectos", "#contacto"),
+        ]:
+            before = page.locator(previous).bounding_box()
+            after = page.locator(following).bounding_box()
+            assert abs(after["y"] - before["y"] - before["height"] - expected_gap) < 1, (width, height, following)
         links = page.locator("#menu a")
         assert links.all_inner_texts() == ["INTERSTICIO", "ESTUDIO", "PROYECTOS", "CONTACTO"]
         assert len({link.bounding_box()["y"] for link in links.all()}) == 1

@@ -64,3 +64,11 @@ La cabecera se compacta al bajar. En móvil sin JavaScript se ofrecen enlaces di
 En escritorio, [Estudio](docs/estudio/portatil.png) ajusta la fotografía al espacio que dejan la cabecera, el título y los textos. En [Proyectos](docs/proyectos/portatil.png) las cuatro tarjetas comparten dimensiones y la primera fila cabe junto al título. [Contacto](docs/contacto/portatil.png) muestra el mensaje de validación solo después de pulsar Enviar con datos válidos.
 
 Se ejecutaron `npm ci`, `npm run check` (sin diagnósticos) y `npm run build` (8 páginas). La prueba `tests/portatiles.py` comprueba las tres secciones en diez ventanas de Chromium, incluida 2048 × 1098.
+
+### Fotografías de proyectos
+
+Las tarjetas incluyen «Ver más» dentro del mismo enlace. El zoom del 3,5 % dura 350 ms y solo se activa con un puntero compatible y sin preferencia de movimiento reducido.
+
+La prueba `python tests/fichas.py` verificó en Chromium las cuatro portadas en seis ventanas de 320 × 568 a 2048 × 1098, las dos fotografías de la galería juntas en escritorio y el efecto con y sin movimiento reducido. Se ejecutaron también las pruebas de navegación con y sin JavaScript.
+
+[Patio Interior en portátil](docs/patio-interior/portatil.png) · [Galería de Casa Umbral](docs/casa-umbral/galeria.png)

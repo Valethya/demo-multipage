@@ -18,7 +18,7 @@ with sync_playwright() as pw:
         assert len({link.bounding_box()["y"] for link in links.all()}) == 1
         assert links.first.get_attribute("href") == "/intersticio/"
         bottom = 0
-        for selector in ["#menu", "h1", ".subtitle", ".caption"]:
+        for selector in ["#menu", "h1", ".subtitle", "p.caption"]:
             box = page.locator(selector).bounding_box()
             assert box and box["y"] > bottom, (width, height, selector)
             assert 0 <= box["x"] <= width - box["width"]

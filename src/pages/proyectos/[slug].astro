@@ -22,10 +22,12 @@ const cover = project.cover ?? project;
 ---
 <BaseLayout title={project.title} description={project.description}>
   <article class="page">
-    <a class="back" href={import.meta.env.BASE_URL + '#proyectos'}>← Volver a proyectos</a>
-    <h1 class="page-title">{project.title}</h1>
-    <div class="frame lead">
-      <Photo src={cover.image} alt={cover.alt} ratio={1104 / 708} sizes="(max-width: 700px) 85vw, 86.25vw" priority />
+    <div class="intro">
+      <a class="back" href={import.meta.env.BASE_URL + '#proyectos'}>← Volver a proyectos</a>
+      <h1 class="page-title">{project.title}</h1>
+      <div class="frame lead">
+        <Photo src={cover.image} alt={cover.alt} ratio={1104 / 708} sizes="(max-width: 700px) 85vw, 86.25vw" priority />
+      </div>
     </div>
     <div class="columns description">
       <dl>
@@ -54,10 +56,19 @@ const cover = project.cover ?? project;
   </article>
 </BaseLayout>
 <style>
-  .page { padding-block: 14.5vw 4vw; }
+  .page { padding-block:var(--nav-offset) 4vw; }
+  .intro { display:grid; gap:2dvh; padding-block:2dvh; }
+  @media(min-width:701px) {
+    .intro {
+      height:min(calc(100dvh - var(--nav-offset)), 72vw);
+      grid-template-rows:auto auto minmax(120px, 1fr);
+    }
+    .intro .lead { aspect-ratio:auto; min-height:0; }
+    .gallery { width:min(100%, 132dvh - 96px + 3vw); margin-inline:auto; }
+  }
   a { text-transform: uppercase; letter-spacing: .06em; }
-  .back { font-size: max(14px, 1.65vw); }
-  .page-title { margin-block: 2vw 10vw; }
+  .back { font-size: clamp(14px, 1.75dvh, 20px); }
+  .page-title { margin:0; font-size:min(5vw, 7dvh); line-height:1.1; }
   .lead { aspect-ratio: 1104 / 708; }
   .description { margin-block: 4vw 11vw; font-size: max(16px, 1.9vw); line-height: 1.25; }
   dl, dd { margin: 0; }
@@ -68,8 +79,8 @@ const cover = project.cover ?? project;
   .gallery .frame { aspect-ratio: 3 / 4; }
   nav { display: flex; justify-content: space-between; margin-top: 8vw; font-size: 2.4vw; }
   @media(max-width:700px) {
-    .page { padding-block: 25vw 18vw; }
-    .page-title { text-align: left; max-width: 100%; margin-block: 10vw 11vw; }
+    .page { padding-bottom:18vw; }
+    .page-title { text-align: left; font-size:min(8vw, 6dvh); }
     .description { margin-block: 20vw 29vw; gap: 16vw; font-size: max(16px, 5.65vw); }
     h2 { font-size: 8vw; margin-bottom: 16vw; }
     dl { order: 1; }

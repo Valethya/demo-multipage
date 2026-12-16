@@ -72,3 +72,7 @@ Las tarjetas incluyen «Ver más» dentro del mismo enlace. El zoom del 3,5 % du
 La prueba `python tests/fichas.py` verificó en Chromium las cuatro portadas en seis ventanas de 320 × 568 a 2048 × 1098, las dos fotografías de la galería juntas en escritorio y el efecto con y sin movimiento reducido. Se ejecutaron también las pruebas de navegación con y sin JavaScript.
 
 [Patio Interior en portátil](docs/patio-interior/portatil.png) · [Galería de Casa Umbral](docs/casa-umbral/galeria.png)
+
+### Recorrido de la portada
+
+En escritorio apaisado, la fotografía se prolonga por debajo de la [primera pantalla](docs/inicio/portatil.png). Al [desplazarse](docs/inicio/recorrido.png) se descubre la curva inferior antes de llegar a Estudio. El desplazamiento es nativo. En Chromium a 2048 × 1098 la portada mide 1624 px de alto. Se comprobaron diez ventanas de portátil y las referencias de 402 × 874 y 1280 × 1200. Se ejecutaron npm ci, Astro check sin diagnósticos y el build de ocho páginas.

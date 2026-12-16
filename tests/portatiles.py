@@ -12,7 +12,11 @@ with sync_playwright() as pw:
         page.goto("http://localhost:8792/intersticio/")
         page.evaluate("document.fonts.ready")
         page.evaluate("document.images[0].decode()")
-        assert page.evaluate("Math.round(document.querySelector('main > section').getBoundingClientRect().height) === innerHeight")
+        photo = page.locator("main > section img").first
+        photo_height = photo.bounding_box()["height"]
+        assert photo_height > height
+        assert photo.evaluate("img => getComputedStyle(img).objectPosition") == "50% 100%"
+        assert abs(page.locator("#estudio").bounding_box()["y"] - photo_height) < 1
         links = page.locator("#menu a")
         assert links.all_inner_texts() == ["INTERSTICIO", "ESTUDIO", "PROYECTOS", "CONTACTO"]
         assert len({link.bounding_box()["y"] for link in links.all()}) == 1
@@ -26,6 +30,10 @@ with sync_playwright() as pw:
         assert bottom < height, (width, height)
         if (width, height) == (1440, 780):
             page.screenshot(path="docs/inicio/portatil.png")
+            page.evaluate("window.scrollTo(0, 320)")
+            page.wait_for_function("document.querySelector('header').classList.contains('compact')")
+            assert photo.bounding_box()["height"] - 320 >= height
+            page.screenshot(path="docs/inicio/recorrido.png")
 
         for section in ["estudio", "proyectos"]:
             page.locator(f'#menu a[href$="#{section}"]').click()

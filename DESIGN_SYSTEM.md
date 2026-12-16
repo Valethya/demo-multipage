@@ -45,7 +45,7 @@ Se conserva la proporción de cada frame. Hasta 700 px se usa un diálogo modal 
 
 ## Páginas interiores
 
-Ancho de contenido aproximado del 86,25 % en escritorio y 85 % en móvil. Las retículas dobles pasan a una columna hasta 700 px. La galería conserva ambos marcos en orden vertical. Contacto mantiene la mitad izquierda libre en escritorio y es la única vista con pie negro. Los fondos #E8E8E8 y #F5F5F5 se conservan durante la carga de las fotografías. El único movimiento es la transición del menú.
+Ancho de contenido aproximado del 86,25 % en escritorio y 85 % en móvil. Las retículas dobles pasan a una columna hasta 700 px. La galería conserva ambos marcos en orden vertical. En [Contacto](docs/contacto/portatil.png), el título queda a la izquierda y el formulario a la derecha en escritorio. Los espaciados se ajustan a la altura disponible para incluir el pie negro en la misma pantalla. Los fondos #E8E8E8 y #F5F5F5 se conservan durante la carga de las fotografías. El único movimiento es la transición del menú.
 
 ## Inicio en portátiles
 

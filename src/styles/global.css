@@ -44,3 +44,12 @@ html {
 section.page { padding-block: clamp(48px, 6vw, 112px); }
 
 section.page:focus { outline: none; }
+
+@media (min-width:701px) {
+  #estudio, #proyectos { padding-block:3dvh; }
+  #estudio-title, #proyectos-title {
+    font-size:min(5.9vw, 10dvh);
+    line-height:1.1;
+    margin-bottom:3dvh;
+  }
+}

@@ -12,6 +12,9 @@ const projects = await getProjects();
 <style>
   .page-title { margin-bottom: 1.65vw; }
   .columns { row-gap: 7.6vw; }
+  @media(min-width:701px) {
+    .columns { row-gap:6dvh; }
+  }
   @media(max-width:700px) {
     .page-title { margin-bottom: 21vw; }
     .columns { row-gap: 13vw; }

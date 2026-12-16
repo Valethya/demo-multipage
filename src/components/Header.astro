@@ -9,7 +9,7 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
   return { label, href };
 });
 ---
-<header>
+<header class:list={{ detail: Astro.url.pathname !== base }}>
   <nav aria-label="Navegación principal">
     <button type="button" class="trigger" commandfor="mobile-menu" command="show-modal"
       aria-haspopup="dialog" aria-controls="mobile-menu">MENU</button>
@@ -67,7 +67,8 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
     font-size: max(11px, 1.25vw);
     text-align: center;
   }
-  header.compact {
+  header.detail, header.compact {
+    min-height: var(--nav-offset);
     top: 0;
     padding-block: 16px;
     background: white;

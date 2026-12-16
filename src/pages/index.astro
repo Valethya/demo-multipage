@@ -50,22 +50,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     width: 2px;
     background: currentColor;
   }
-  /* En ventanas apaisadas, mantener el cielo y el título en el mismo eje.
-     El 36 % de la altura del marco original equivale a 33,75 vw. */
+  /* El eje del título se mantiene en la primera pantalla. Desde ese eje
+     quedan 60vw de fotografía hasta el borde inferior del encuadre original. */
   @media (min-width: 701px) and (min-aspect-ratio: 16/15) {
     section {
-      height: 100dvh;
-      min-height: 36vw;
+      --axis: max(36dvh, 12.96vw);
+      height: calc(var(--axis) + 60vw);
       aspect-ratio: auto;
       font-size: clamp(14px, min(1.5625vw, 3dvh), 24px);
     }
-    section :global(img) { object-position: center calc(36% - 20vw); }
     h1 {
-      top: calc(36% - 6.875vw);
+      top: calc(var(--axis) - 6.875vw);
       font-size: min(7.5vw, 12dvh);
     }
-    .subtitle { top: calc(36% + min(3.985vw, 6dvh)); }
-    .caption { top: calc(36% + min(16.953125vw, 30dvh)); }
+    .subtitle { top: calc(var(--axis) + min(3.985vw, 6dvh)); }
+    .caption { top: calc(var(--axis) + min(16.953125vw, 30dvh)); }
   }
   @media (max-width: 700px) {
     section { aspect-ratio: 402 / 874; font-size: 3.9801vw; }

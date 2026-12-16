@@ -14,7 +14,7 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
     <button type="button" class="trigger" commandfor="mobile-menu" command="show-modal"
       aria-haspopup="dialog" aria-controls="mobile-menu">MENU</button>
     <div id="menu">
-      <a class="home" href={base} aria-current={Astro.url.pathname === base ? 'page' : undefined}>Inicio</a>
+      <a href={base} aria-current={Astro.url.pathname === base ? 'page' : undefined}>Intersticio</a>
       {links.map(({ href, label }) =>
         <a href={href}>{label}</a>
       )}
@@ -64,7 +64,7 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
     z-index: 1;
     width: 100%;
     top: 4.375vw;
-    font-size: max(12px, 1.25vw);
+    font-size: max(11px, 1.25vw);
     text-align: center;
   }
   header.compact {
@@ -85,15 +85,10 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
     display: flex;
     width: 100%;
     justify-content: center;
-    gap: min(4.6875vw, 60px);
+    gap: clamp(10px, min(3vw, 12vw - 78px), 60px);
     text-transform: uppercase;
   }
 
-  @media (min-width:701px) {
-    .home { position:absolute; left:7%; }
-    .home[aria-current="page"] { background:white; padding-inline:.4em; }
-    header:not(.compact) nav:not(:hover) .home:not(:focus) { clip-path:inset(50%); }
-  }
   @media (max-width:700px) {
     header { top: 7.21393vw; font-size: 16px; }
     .trigger { display: inline-block; padding: 10px; margin: -10px 0 -10px 8px; }

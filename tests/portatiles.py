@@ -13,6 +13,10 @@ with sync_playwright() as pw:
         page.evaluate("document.fonts.ready")
         page.evaluate("document.images[0].decode()")
         assert page.evaluate("Math.round(document.querySelector('main > section').getBoundingClientRect().height) === innerHeight")
+        links = page.locator("#menu a")
+        assert links.all_inner_texts() == ["INTERSTICIO", "ESTUDIO", "PROYECTOS", "CONTACTO"]
+        assert len({link.bounding_box()["y"] for link in links.all()}) == 1
+        assert links.first.get_attribute("href") == "/intersticio/"
         bottom = 0
         for selector in ["#menu", "h1", ".subtitle", ".caption"]:
             box = page.locator(selector).bounding_box()

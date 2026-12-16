@@ -49,7 +49,7 @@ Tras instalar y compilar, ejecutar `npx wrangler dev --local --port 8792`. Desde
 - npm ci y build correctos, cinco páginas y tres redirecciones HTML. Astro check analizó 15 archivos sin diagnósticos.
 - Chromium con y sin JS a 320, 390, 402, 700, 701, 768, 1024, 1280 y 1440 px. Acceso directo, recarga, canonical, un h1 por página, enlaces, apertura y cierre del menú y ausencia de desbordamiento horizontal.
 - Salto con teclado, ficha y anclas del listado. Contacto con Enter y clic sin solicitudes ni cambios de URL, cookies o almacenamiento web.
-- Comparación visual de los diez estados con la referencia. En Inicio se muestreó el fondo bajo los glifos negros en Chromium a escala 1× en los nueve anchos. Mínimo observado de 16,98:1 en reposo. El enlace contextual Inicio lleva fondo blanco sobre la fachada oscura. Pendiente la aprobación editorial.
+- Comparación visual de los diez estados con la referencia. En Inicio se muestreó el fondo bajo los glifos negros en Chromium a escala 1× en los nueve anchos. Mínimo observado de 16,98:1 en reposo. INTERSTICIO es el primer enlace de la fila de navegación y vuelve a la portada. Pendiente la aprobación editorial.
 
 ### Menú móvil
 

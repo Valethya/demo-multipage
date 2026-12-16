@@ -76,3 +76,9 @@ La prueba `python tests/fichas.py` verificó en Chromium las cuatro portadas en 
 ### Recorrido de la portada
 
 En escritorio apaisado, la fotografía se prolonga por debajo de la [primera pantalla](docs/inicio/portatil.png). Al [desplazarse](docs/inicio/recorrido.png) se descubre la curva inferior antes de llegar a Estudio. El desplazamiento es nativo. En Chromium a 2048 × 1098 la portada mide 1624 px de alto. Se comprobaron diez ventanas de portátil y las referencias de 402 × 874 y 1280 × 1200. Se ejecutaron npm ci, Astro check sin diagnósticos y el build de ocho páginas.
+
+### Separación entre secciones
+
+Inicio añade un margen exterior adaptable entre portada, Estudio, Proyectos y Contacto: 96–160 px en escritorio y 40–64 px en móvil. No altera la altura interna ni el encuadre al acceder desde el menú. Las fichas individuales conservan su composición.
+
+Verificación: `npm ci`, `npm run check` (15 archivos, sin diagnósticos) y `npm run build` (8 HTML) completados. Se comprobó el CSS compilado y la estructura HTML de las ocho rutas. Las pruebas `tests/portatiles.py` y `tests/preview.py` incluyen comprobaciones del nuevo margen; queda pendiente ejecutarlas en Chromium porque el ejecutable no está disponible en este entorno. Wrangler local tampoco pudo iniciar por un error de interfaces de red. Sin despliegue.

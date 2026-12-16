@@ -35,6 +35,14 @@ with sync_playwright() as pw:
                 assert p.evaluate(
                     "document.documentElement.scrollWidth<=innerWidth && document.styleSheets.length>0 && getComputedStyle(document.documentElement).scrollBehavior=='auto'"
                 ), (path, w)
+                if path == base:
+                    expected_gap = (max(40, min(w * .10, 64)) if w <= 700
+                                    else max(96, min(w * .10, 160)))
+                    main_sections = p.locator("main > section").all()
+                    assert len(main_sections) == 4
+                    for previous, following in zip(main_sections, main_sections[1:]):
+                        before, after = previous.bounding_box(), following.bounding_box()
+                        assert abs(after["y"] - before["y"] - before["height"] - expected_gap) < 1, (js, w)
                 images = p.locator("main img")
                 assert images.count() == [6, 3, 1, 1, 1][paths.index(path)]
                 for image in images.all():

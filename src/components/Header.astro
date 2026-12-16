@@ -18,7 +18,7 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
     <div id="menu">
       <a href={base} aria-current={Astro.url.pathname === base ? 'page' : undefined}>Intersticio</a>
       {links.map(({ href, label }) =>
-        {label === 'Proyectos' ? (
+        label === 'Proyectos' ? (
           <details class="project-dropdown">
             <summary>Proyectos <span aria-hidden="true">⌄</span></summary>
             <div class="project-links">
@@ -26,7 +26,7 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
               {projects.map(({id,data}) => <a href={projectUrl(id)}>{data.title}</a>)}
             </div>
           </details>
-        ) : <a href={href}>{label}</a>}
+        ) : <a href={href}>{label}</a>
       )}
     </div>
   </nav>
@@ -40,7 +40,7 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
       <a class="brand" href={base} aria-label="Intersticio — Inicio">INTERSTICIO</a>
       <nav aria-label="Navegación móvil">
         {links.map(({ href, label }) =>
-          {label === 'Proyectos' ? (
+          label === 'Proyectos' ? (
           <details class="project-dropdown">
             <summary>Proyectos <span aria-hidden="true">⌄</span></summary>
             <div class="project-links">
@@ -48,7 +48,7 @@ const links = ['Estudio', 'Proyectos', 'Contacto'].map(label => {
               {projects.map(({id,data}) => <a href={projectUrl(id)}>{data.title}</a>)}
             </div>
           </details>
-        ) : <a href={href}>{label}</a>}
+        ) : <a href={href}>{label}</a>
         )}
       </nav>
     </div>

@@ -1,5 +1,49 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<!doctype html>
-<html lang="es"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Atmósfera — Demo</title></head><body><main><span>✦</span><h1>Una nueva experiencia está en construcción.</h1><p>Atmósfera Studio · Entorno de demostración</p></main></body></html>
-<style>body{margin:0;background:#101116;color:#fff;font-family:system-ui,sans-serif}main{min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;padding:2rem;box-sizing:border-box}span{color:#0055ff;font-size:4rem}h1{font-size:clamp(2rem,5vw,4rem);max-width:18ch}p{color:#b8bac5}</style>
+<BaseLayout title="Inicio" description="Intersticio, estudio de arquitectura de demostración de Atmósfera Studio.">
+  <section aria-labelledby="hero-title">
+    <h1 id="hero-title">INTERSTICIO</h1>
+    <p class="subtitle">ESTUDIO DE ARQUITECTURA</p>
+    <p class="caption">Habitamos el espacio<br />entre las formas</p>
+  </section>
+</BaseLayout>
+<style>
+  section {
+    font-size: 1.5625vw;
+    line-height: 1.35;
+    background: var(--color-surface);
+    position: relative;
+    aspect-ratio: 1280 / 1200;
+  }
+  h1, p { position: absolute; margin: 0; white-space: nowrap; }
+  h1, .subtitle { transform: translateX(-50%); }
+  h1 {
+    left: 53.1640625%;
+    top: 28.666667%;
+    font-size: 7.5vw;
+    font-weight: 600;
+    letter-spacing: .2em;
+    padding-left: .2em;
+    text-shadow: 0 4px 4px #00000040;
+  }
+  .subtitle { top: 40.25%; left: 49.9609375%; letter-spacing: .1em; }
+  .caption { left: 54.296875%; top: 54.083333%; }
+  .caption::before {
+    content: '';
+    position: absolute;
+    left: -.4em;
+    top: .1em;
+    height: 2.6em;
+    width: 2px;
+    background: currentColor;
+  }
+  @media (max-width: 700px) {
+    section { aspect-ratio: 402 / 874; font-size: 3.9801vw; }
+    h1, .subtitle { left: 49.87562%; }
+    h1 { top: 43.02059%; font-size: 11.19403vw; }
+    .subtitle { top: 52.28833%; }
+    .caption { left: 50.995%; top: 64.75973%; }
+    .caption::before { top: 0; left: -.3125em; height: 2.6875em; }
+  }
+</style>

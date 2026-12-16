@@ -1,0 +1,64 @@
+---
+const links = ['Estudio', 'Proyectos', 'Contacto'];
+const base = import.meta.env.BASE_URL;
+---
+<header>
+  <nav aria-label="Navegación principal">
+    <button type="button" popovertarget="menu">MENU</button>
+    <div id="menu" popover="auto">
+      <a class="home" href={base}>Inicio</a>
+      {links.map(label => {
+        const href = base + label.toLowerCase() + '/';
+        return <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>;
+      })}
+    </div>
+  </nav>
+</header>
+<style>
+  header {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    top: 4.375vw;
+    font-size: max(12px, 1.25vw);
+    text-align: center;
+  }
+  button, #menu {
+    margin: 0;
+    padding: 0;
+    border: none;
+    color: inherit;
+    background: transparent;
+  }
+  button { display: none; }
+  #menu {
+    position: static;
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: min(4.6875vw, 60px);
+    text-transform: uppercase;
+  }
+
+  @media (min-width:701px) {
+    .home { position:absolute; left:7%; }
+    nav:not(:hover) .home:not(:focus) { clip-path:inset(50%); }
+  }
+  @media (max-width:700px) {
+    header { top: 7.21393vw; font-size: 16px; }
+    button { display: inline-block; padding: 10px; margin: -10px 0 -10px 8px; }
+    #menu {
+      display: none;
+      position: absolute;
+      inset: 16vw auto auto 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      background: white;
+      padding: 8px 24px;
+      flex-direction: column;
+      gap: 0;
+    }
+    #menu:popover-open { display: flex; }
+    a { padding: 12px; }
+  }
+</style>

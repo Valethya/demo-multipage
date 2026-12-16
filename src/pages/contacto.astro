@@ -1,0 +1,55 @@
+---
+import Footer from '../components/Footer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Contacto" description="Prueba el formulario de Intersticio sin enviar ni guardar datos.">
+  <section class="page">
+    <h1 class="page-title">Contacto</h1>
+    <form method="dialog" autocomplete="off" id="contact-form" aria-describedby="demo-notice">
+      <label>Nombre<input type="text" required /></label>
+      <label>Correo<input type="email" required /></label>
+      <label>Tipo de proyecto<select required><option value=""></option><option>Residencial</option><option>Comercial</option><option>Otro</option></select></label>
+      <label>Cuéntanos tu idea<textarea rows="2" required></textarea></label>
+      <noscript>Activa JavaScript para ver el resultado de la validación.</noscript>
+      <button type="submit">Enviar</button>
+      <p id="demo-notice" class="note">Formulario de demostración: no envía ni almacena información.</p>
+      <p id="form-feedback" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <Footer slot="footer" />
+</BaseLayout>
+<script>
+  const form=document.querySelector<HTMLFormElement>('#contact-form');
+  const feedback=document.querySelector<HTMLElement>('#form-feedback');
+  form?.addEventListener('input', () => {
+    if (feedback) feedback.textContent = '';
+  });
+  form?.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(form.reportValidity() && feedback){feedback.textContent='Demostración: el formulario es válido, pero no se ha enviado ningún mensaje.';}
+  });
+</script>
+<style>
+  .page { width:84%; padding-block:14vw 2vw; }
+  .page-title { margin:0 0 9vw 2vw; }
+  form { width:49%; margin-left:auto; position:relative; left:2vw; }
+  label { display:block; font-size:max(14px,1.5vw); text-transform:uppercase; letter-spacing:.06em; margin-bottom:4.75vw; }
+  input,select,textarea {
+    display:block; width:100%; padding:0; border:0; border-radius:0;
+    border-bottom:1px solid; color:inherit; background:transparent;
+    font-size:max(16px,1.5vw); resize:vertical;
+  }
+  select { appearance:none; cursor:pointer; }
+  button { width:100%; padding:2vw; color:white; background:black; border:none; text-transform:uppercase; letter-spacing:.1em; }
+  button:focus-visible { outline-color:black; }
+  .note,#form-feedback { font-size:max(12px,1vw); margin-top:1em; }
+  #form-feedback:empty { display:none; }
+  @media(max-width:700px) {
+    .page { padding-block:28vw 46vw; }
+    .page-title { margin:0 0 26vw; }
+    form { width:100%; left:0; }
+    label { font-size:max(14px,4.5vw); margin-bottom:12vw; }
+    input,select,textarea { font-size:max(16px,5vw); margin-top:5vw; }
+    button { padding:5vw; }
+  }
+</style>

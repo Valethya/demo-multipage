@@ -1,0 +1,21 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+
+with sync_playwright() as pw:
+    b = pw.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
+    p = b.new_page()
+    for w, h, name in [(1280, 1200, "escritorio"), (402, 874, "movil")]:
+        p.set_viewport_size(dict(width=w, height=h))
+        for path in [
+            "",
+            "estudio/",
+            "proyectos/",
+            "proyectos/casa-umbral/",
+            "contacto/",
+        ]:
+            d = Path("docs") / (path.strip("/").split("/")[-1] or "inicio")
+            d.mkdir(exist_ok=True)
+            p.goto("http://localhost:8792/intersticio/" + path)
+            p.evaluate("document.fonts.ready")
+            print(d, w, p.evaluate("document.documentElement.scrollHeight"))
+            p.screenshot(path=d / (name + ".png"), full_page=True)

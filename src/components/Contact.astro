@@ -1,13 +1,12 @@
   <section class="page" id="contacto" tabindex="-1" aria-labelledby="contacto-title">
     <h2 class="page-title" id="contacto-title">Contacto</h2>
-    <form method="dialog" autocomplete="off" id="contact-form" aria-describedby="demo-notice">
+    <form method="dialog" autocomplete="off" id="contact-form">
       <label>Nombre<input type="text" required /></label>
       <label>Correo<input type="email" required /></label>
       <label>Tipo de proyecto<select required><option value=""></option><option>Residencial</option><option>Comercial</option><option>Otro</option></select></label>
       <label>Cuéntanos tu idea<textarea rows="2" required></textarea></label>
       <noscript>Activa JavaScript para ver el resultado de la validación.</noscript>
       <button type="submit">Enviar</button>
-      <p id="demo-notice" class="note">Formulario de demostración: no envía ni almacena información.</p>
       <p id="form-feedback" role="status" aria-live="polite"></p>
     </form>
   </section>
@@ -33,9 +32,8 @@
   select { appearance:none; cursor:pointer; }
   button { width:100%; padding:2vw; color:white; background:black; border:none; text-transform:uppercase; letter-spacing:.1em; }
   button:focus-visible { outline-color:black; }
-  .note,#form-feedback { font-size:max(12px,1vw); margin-top:1em; }
+  #form-feedback { font-size:max(12px,1vw); margin-top:1em; }
   #form-feedback:empty { display:none; }
-  form:has(#form-feedback:not(:empty)) .note { display:none; }
   @media (min-width:701px) {
     #contacto {
       min-height: calc(100dvh - var(--nav-offset) - var(--footer-height));
@@ -50,7 +48,7 @@
     label { font-size:clamp(14px, 2dvh, 22px); margin-bottom:clamp(12px, 3.8dvh, 52px); }
     input, select, textarea { font-size:clamp(16px, 2.3dvh, 24px); }
     button { padding:clamp(10px, 2dvh, 24px); font-size:clamp(14px, 2dvh, 20px); }
-    .note, #form-feedback { font-size:clamp(12px, 1.65dvh, 16px); margin-top:.65em; }
+    #form-feedback { font-size:clamp(12px, 1.65dvh, 16px); margin-top:.65em; }
   }
   @media (min-width:701px) and (max-height:600px) {
     #contacto { grid-template-columns: 32% 65%; padding-block:10px; }

@@ -58,3 +58,9 @@ Tras instalar y compilar, ejecutar `npx wrangler dev --local --port 8792`. Desde
 Ejecutar `python tests/menu.py` contra el mismo servidor de pruebas. En Chromium se verificaron el centrado, el bloqueo de desplazamiento, el cierre con X, la restauración del foco, el fundido y el cambio a escritorio. La prueba general cubre Escape y movimiento reducido con y sin JavaScript.
 
 La cabecera se compacta al bajar. En móvil sin JavaScript se ofrecen enlaces directos en lugar del diálogo para garantizar el acceso a las secciones. Las pruebas comprueban que el documento no cambia al navegar dentro de la portada. Ejecutar también `python tests/portatiles.py` para revisar el primer pantallazo.
+
+### Secciones en portátil
+
+En escritorio, [Estudio](docs/estudio/portatil.png) ajusta la fotografía al espacio que dejan la cabecera, el título y los textos. En [Proyectos](docs/proyectos/portatil.png) las cuatro tarjetas comparten dimensiones y la primera fila cabe junto al título. [Contacto](docs/contacto/portatil.png) muestra el mensaje de validación solo después de pulsar Enviar con datos válidos.
+
+Se ejecutaron `npm ci`, `npm run check` (sin diagnósticos) y `npm run build` (8 páginas). La prueba `tests/portatiles.py` comprueba las tres secciones en diez ventanas de Chromium, incluida 2048 × 1098.

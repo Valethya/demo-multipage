@@ -27,6 +27,25 @@ with sync_playwright() as pw:
         if (width, height) == (1440, 780):
             page.screenshot(path="docs/inicio/portatil.png")
 
+        for section in ["estudio", "proyectos"]:
+            page.locator(f'#menu a[href$="#{section}"]').click()
+            page.wait_for_url(f"**/#{section}")
+            assert page.locator(f"#{section}-title").bounding_box()["y"] >= 63
+            if section == "estudio":
+                last = page.locator("#estudio .columns")
+            else:
+                cards = page.locator(".project-card").all()
+                assert len(cards) == 4
+                sizes = [card.bounding_box() for card in cards]
+                for axis in ["width", "height"]:
+                    assert all(abs(box[axis] - sizes[0][axis]) < 1 for box in sizes)
+                last = cards[1]
+            box = last.bounding_box()
+            assert box["y"] + box["height"] <= height + 1, (section, width, height, box)
+            if (width, height) == (1440, 780):
+                page.evaluate("Promise.all([...document.querySelectorAll('.frame img')].map(img => {img.loading='eager'; return img.decode()}))")
+                page.screenshot(path=f"docs/{section}/portatil.png")
+
         page.locator('#menu a[href$="#contacto"]').click()
         page.wait_for_url("**/#contacto")
         page.wait_for_function("document.querySelector('header').classList.contains('compact')")

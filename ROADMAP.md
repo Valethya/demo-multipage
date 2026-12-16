@@ -26,11 +26,12 @@ Construir una demo multipágina de estudio de arquitectura en Astro, fiel a los 
 - [ ] Confirmar textos, licencias y créditos antes de publicar.
 - [ ] Aceptación visual en escritorio y móvil.
 
-## F3 — Proyectos
-- [ ] Crear Content Collection tipada para proyectos.
-- [ ] Listado y detalle generados desde colección, sin páginas duplicadas.
-- [ ] Galería, metadatos y navegación anterior/siguiente.
-- [ ] Verificar todas las rutas y estados sin recursos.
+## F3 — Portada continua y proyectos
+- [x] Unificar las tres secciones y conservar sus antiguas URL mediante redirecciones.
+- [x] Crear Content Collection tipada para proyectos.
+- [x] Listado y detalle generados desde colección, sin páginas duplicadas.
+- [x] Galería, metadatos y navegación anterior/siguiente.
+- [x] Verificar las cuatro fichas, las secciones y la navegación sin galería adicional.
 
 ## F4 — Contacto
 - [x] Validar campos obligatorios y correo, con aviso de demostración y estado accesible.

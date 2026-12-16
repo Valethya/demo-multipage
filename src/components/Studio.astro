@@ -1,0 +1,26 @@
+---
+import Photo from './Photo.astro';
+import studio from '../assets/studio.jpg';
+---
+  <section class="page" id="estudio" tabindex="-1" aria-labelledby="estudio-title">
+    <h2 class="page-title" id="estudio-title">Estudio</h2>
+    <div class="frame">
+      <Photo src={studio} alt="Escalera curva de peldaños suspendidos en una sala iluminada por ventanales" ratio={1104 / 636} sizes="(max-width: 700px) 85vw, 86.25vw" />
+    </div>
+    <div class="columns">
+      <h3>El espacio no es lo que<br />queda.<br /><br />Es lo que construimos.</h3>
+      <p>Entendemos la arquitectura como una relación entre materia, luz y contexto.<br />
+      Cada proyecto es una oportunidad para observar y explorar nuevas formas de habitar.
+      Nos interesa cómo se recorre un lugar, dónde se detiene la mirada y qué sucede entre las formas que lo definen.</p>
+    </div>
+  </section>
+<style>
+  .frame { aspect-ratio: 1104 / 636; margin-bottom: 4.6vw; }
+  h3 { font-size: max(20px, 2.65vw); letter-spacing: .05em; line-height: 1.22; margin: 0; }
+  p { font-size: max(15px, 1.42vw); line-height: 1.23; }
+  @media(max-width:700px) {
+    .frame { margin-bottom: 16vw; }
+    h3 { font-size: 5.5vw; }
+    p { font-size: max(14px, 3.7vw); }
+  }
+</style>

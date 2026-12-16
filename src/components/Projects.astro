@@ -1,0 +1,19 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { getProjects, projectUrl } from '../data/projects';
+const projects = await getProjects();
+---
+  <section class="page" id="proyectos" tabindex="-1" aria-labelledby="proyectos-title">
+    <h2 class="page-title" id="proyectos-title">Proyectos</h2>
+    <div class="columns">{projects.map(({ id, data }, index) => (
+      <ProjectCard {...data} slug={id} number={String(index + 1).padStart(2, '0')} href={projectUrl(id)} />
+    ))}</div>
+  </section>
+<style>
+  .page-title { margin-bottom: 1.65vw; }
+  .columns { row-gap: 7.6vw; }
+  @media(max-width:700px) {
+    .page-title { margin-bottom: 21vw; }
+    .columns { row-gap: 13vw; }
+  }
+</style>

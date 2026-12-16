@@ -4,9 +4,9 @@
   <small>© {new Date().getFullYear()}</small>
 </footer>
 <style>
-  footer { display:grid; align-items: center; background:#111; color:white; height:15vw; padding:0 6.875vw; }
-  a { grid-area:1/1; justify-self:center; font-size:3vw; letter-spacing:.2em; }
-  small { grid-area:1/1; align-self:end; font-size:max(11px,1vw); margin-bottom:2vw; }
+  footer { display:grid; align-items: center; background:#111; color:white; height:var(--footer-height); padding:0 6.875vw; }
+  a { grid-area:1/1; justify-self:center; font-size:min(3vw,5dvh); letter-spacing:.2em; }
+  small { grid-area:1/1; align-self:end; font-size:clamp(11px,1vw,16px); margin-bottom:min(2vw, 3dvh); }
   small:last-child { justify-self:end; }
   @media(max-width:700px) {
     footer { height:23vw; }

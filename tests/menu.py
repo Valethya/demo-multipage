@@ -8,7 +8,7 @@ with sync_playwright() as pw:
     menu = page.locator("#mobile-menu")
     trigger = page.locator(".trigger")
     reference = None
-    for route in ["", "estudio/", "proyectos/", "proyectos/casa-umbral/", "contacto/"]:
+    for route in ["", "proyectos/casa-umbral/", "proyectos/pabellon-norte/", "proyectos/edificio-eje/", "proyectos/patio-interior/"]:
         page.goto("http://localhost:8792/intersticio/" + route)
         page.evaluate("document.fonts.ready")
         trigger.tap()
@@ -24,7 +24,7 @@ with sync_playwright() as pw:
         photo = page.locator(".panel").evaluate("e => getComputedStyle(e, '::before').backgroundImage")
         assert "hero." in photo and photo == (reference or photo)
         reference = photo
-        if route == "contacto/":
+        if route == "proyectos/patio-interior/":
             Path("docs/menu").mkdir(exist_ok=True)
             page.screenshot(path="docs/menu/movil.png")
         menu.locator(".close").tap()

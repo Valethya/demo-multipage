@@ -28,17 +28,17 @@ El formulario usa el método HTML dialog sin diálogo asociado, controles sin no
 - Contacto con datos de prueba válidos, Enter y clic en ambos modos. Cero solicitudes, URL intacta, sin cookies ni entradas en localStorage o sessionStorage.
 - Wrangler local devolvió 307 hacia la barra final en `/intersticio` y `/intersticio/estudio`. Devolvió 404 en `/`, `/otra/`, `/intersticio-extra/` y `/intersticio/no/`. Esto verifica el contenido del Worker aislado. La selección de Worker en el dominio real sigue sin probarse.
 
-## Revisión de las cinco páginas
+## Portada y fichas
 
-La lámina proporcionada guía las proporciones. Las [nueve fotografías locales](IMAGE_ASSETS.md) se integran con astro:assets. El contenido de los proyectos es demostrativo. Solo Casa Umbral dispone de ficha. Sus enlaces anterior y siguiente llevan a las tarjetas de Patio Interior y Pabellón Norte. El enlace a Inicio aparece al pasar el puntero por la navegación, al enfocarlo con teclado y en el menú móvil.
+Estudio, Proyectos y Contacto son secciones de `/intersticio/` con los fragmentos `#estudio`, `#proyectos` y `#contacto`. Las tres rutas anteriores conservan un HTML de redirección con enlace de respaldo. Las tarjetas abren fichas independientes en `/intersticio/proyectos/{slug}/`. La colección de `src/data/projects.json` determina el orden del listado y de la navegación circular. Cada ficha admite portada y galería opcionales. Las tres fichas nuevas reutilizan la foto del listado y tienen textos de demostración.
 
-| Página | Escritorio | Móvil |
+| Vista | Escritorio | Móvil |
 | --- | --- | --- |
-| Inicio | [1280 px](docs/inicio/escritorio.png) | [402 px](docs/inicio/movil.png) |
-| Estudio | [1280 px](docs/estudio/escritorio.png) | [402 px](docs/estudio/movil.png) |
-| Proyectos | [1280 px](docs/proyectos/escritorio.png) | [402 px](docs/proyectos/movil.png) |
+| Portada completa | [1280 px](docs/landing/escritorio.png) | [402 px](docs/landing/movil.png) |
 | Casa Umbral | [1280 px](docs/casa-umbral/escritorio.png) | [402 px](docs/casa-umbral/movil.png) |
-| Contacto | [1280 px](docs/contacto/escritorio.png) | [402 px](docs/contacto/movil.png) |
+| Pabellón Norte | [1280 px](docs/pabellon-norte/escritorio.png) | [402 px](docs/pabellon-norte/movil.png) |
+| Edificio Eje | [1280 px](docs/edificio-eje/escritorio.png) | [402 px](docs/edificio-eje/movil.png) |
+| Patio Interior | [1280 px](docs/patio-interior/escritorio.png) | [402 px](docs/patio-interior/movil.png) |
 
 Capturas completas realizadas en Chromium con ventanas de 1280 × 1200 y 402 × 874. La altura de la imagen aumenta con el contenido.
 
@@ -46,13 +46,15 @@ Capturas completas realizadas en Chromium con ventanas de 1280 × 1200 y 402 × 
 
 Tras instalar y compilar, ejecutar `npx wrangler dev --local --port 8792`. Desde otra terminal con Python, Playwright y Chromium en `/usr/bin/chromium`, ejecutar `python tests/preview.py` y `python tests/capturas.py`. El segundo comando actualiza los PNG de docs.
 
-- npm ci y build correctos, cinco páginas. Astro check analizó 12 archivos sin diagnósticos.
+- npm ci y build correctos, cinco páginas y tres redirecciones HTML. Astro check analizó 15 archivos sin diagnósticos.
 - Chromium con y sin JS a 320, 390, 402, 700, 701, 768, 1024, 1280 y 1440 px. Acceso directo, recarga, canonical, un h1 por página, enlaces, apertura y cierre del menú y ausencia de desbordamiento horizontal.
 - Salto con teclado, ficha y anclas del listado. Contacto con Enter y clic sin solicitudes ni cambios de URL, cookies o almacenamiento web.
-- Comparación visual de los diez estados con la referencia. En Inicio se muestreó el fondo bajo los glifos negros en Chromium a escala 1× en los nueve anchos. Mínimo observado de 16,98:1 en reposo. El enlace contextual Inicio lleva fondo blanco sobre la fachada oscura. Pendiente la aprobación editorial.
+- Comparación visual de los diez estados con la referencia. En Inicio se muestreó el fondo bajo los glifos negros en Chromium a escala 1× en los nueve anchos. Mínimo observado de 16,98:1 en reposo. INTERSTICIO es el primer enlace de la fila de navegación y vuelve a la portada. Pendiente la aprobación editorial.
 
 ### Menú móvil
 
-[Captura desde Contacto a 402 × 874](docs/menu/movil.png). La fotografía de Inicio se llama `src/assets/hero.jpg`. El diálogo usa una variante WebP de 720 px en las cinco rutas, con desenfoque de 8 px y velo blanco al 50 %. Se abre con los controles nativos de diálogo y cuenta con un respaldo JavaScript para navegadores sin soporte de commandfor.
+[Captura desde Patio Interior a 402 × 874](docs/menu/movil.png). La fotografía de Inicio se llama `src/assets/hero.jpg`. El diálogo usa una variante WebP de 720 px en las cinco rutas, con desenfoque de 8 px y velo blanco al 50 %. Se abre con los controles nativos de diálogo y cuenta con un respaldo JavaScript para navegadores sin soporte de commandfor.
 
 Ejecutar `python tests/menu.py` contra el mismo servidor de pruebas. En Chromium se verificaron el centrado, el bloqueo de desplazamiento, el cierre con X, la restauración del foco, el fundido y el cambio a escritorio. La prueba general cubre Escape y movimiento reducido con y sin JavaScript.
+
+La cabecera se compacta al bajar. En móvil sin JavaScript se ofrecen enlaces directos en lugar del diálogo para garantizar el acceso a las secciones. Las pruebas comprueban que el documento no cambia al navegar dentro de la portada. Ejecutar también `python tests/portatiles.py` para revisar el primer pantallazo.

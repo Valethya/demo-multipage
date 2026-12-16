@@ -1,0 +1,48 @@
+[
+  {
+    "id": "casa-umbral",
+    "title": "Casa Umbral",
+    "category": "Residencial",
+    "image": "../assets/projects/casa-umbral.webp",
+    "alt": "Volúmenes de hormigón bajo un cielo de nubes",
+    "headline": "Entre la materia y la luz.",
+    "description": "Una exploración de los límites entre el interior y el exterior, donde la luz natural define la experiencia del espacio.",
+    "area": "240 m²",
+    "year": 2026,
+    "cover": {
+      "image": "../assets/casa-umbral/exterior.webp",
+      "alt": "Fachada blanca de Casa Umbral iluminada de noche"
+    },
+    "gallery": [
+      { "image": "../assets/casa-umbral/interior.webp", "alt": "Estancia de doble altura con ventanal hacia los árboles" },
+      { "image": "../assets/casa-umbral/detalle.webp", "alt": "Vano cuadrado y sombra diagonal sobre el muro" }
+    ]
+  },
+  {
+    "id": "pabellon-norte",
+    "title": "Pabellón Norte",
+    "category": "Cultural",
+    "image": "../assets/projects/pabellon-norte.webp",
+    "alt": "Cubierta ondulada con una abertura curva",
+    "headline": "Una cubierta que toca el suelo.",
+    "description": "La plaza se prolonga bajo el pliegue de la cubierta. Desde lejos, la entrada se reconoce por la sombra que dibuja la curva sobre el pavimento."
+  },
+  {
+    "id": "edificio-eje",
+    "title": "Edificio Eje",
+    "category": "Corporativo",
+    "image": "../assets/projects/edificio-eje.webp",
+    "alt": "Esquina de una fachada reticulada vista desde abajo",
+    "headline": "El ritmo de la fachada.",
+    "description": "Dos planos de ventanas se encuentran en una arista. A lo largo del día, la sombra de los marcos cambia la profundidad aparente de cada abertura."
+  },
+  {
+    "id": "patio-interior",
+    "title": "Patio Interior",
+    "category": "Residencial",
+    "image": "../assets/projects/patio-interior.webp",
+    "alt": "Árbol en un patio blanco a cielo abierto",
+    "headline": "Una habitación sin techo.",
+    "description": "Un árbol ocupa el centro del patio. Su sombra recorre los muros blancos y lleva el movimiento de las hojas al interior de la casa."
+  }
+]

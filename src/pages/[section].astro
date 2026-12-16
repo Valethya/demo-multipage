@@ -1,0 +1,16 @@
+---
+export function getStaticPaths() {
+  return ['estudio', 'proyectos', 'contacto'].map(section => ({ params: { section } }));
+}
+
+const url = import.meta.env.BASE_URL + '#' + Astro.params.section;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={'0;url=' + url} />
+    <title>Intersticio</title>
+  </head>
+  <body><a href={url}>Continuar a Intersticio</a></body>
+</html>
